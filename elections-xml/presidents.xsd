@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- XML Schema : Présidents de la République du Sénégal -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <xs:simpleType name="idPresident">
+    <xs:restriction base="xs:ID"><xs:pattern value="p-[a-z0-9-]+"/></xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="presidentType">
+    <xs:sequence>
+      <xs:element name="nom"    type="xs:string"/>
+      <xs:element name="prenom" type="xs:string"/>
+      <xs:element name="parti">
+        <xs:complexType>
+          <xs:simpleContent>
+            <xs:extension base="xs:string">
+              <xs:attribute name="sigle" type="xs:string" use="required"/>
+            </xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="naissance" type="xs:date"/>
+      <xs:element name="mandat">
+        <xs:complexType>
+          <xs:attribute name="debut" type="xs:date" use="required"/>
+          <xs:attribute name="fin"   type="xs:date" use="optional"/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="photo">
+        <xs:complexType>
+          <xs:attribute name="href" type="xs:string" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="id"   type="idPresident"        use="required"/>
+    <xs:attribute name="rang" type="xs:positiveInteger" use="required"/>
+  </xs:complexType>
+
+  <xs:element name="presidents">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="president" type="presidentType" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+    <!-- Un rang ne peut être occupé que par un seul président -->
+    <xs:unique name="rangUnique">
+      <xs:selector xpath="president"/>
+      <xs:field xpath="@rang"/>
+    </xs:unique>
+  </xs:element>
+</xs:schema>

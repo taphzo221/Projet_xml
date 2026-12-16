@@ -1,0 +1,18 @@
+<!-- DTD : Présidents de la République du Sénégal depuis l'indépendance -->
+<!ELEMENT presidents (president+)>
+<!ELEMENT president (nom, prenom, parti, naissance, mandat, photo)>
+<!ATTLIST president
+    id   ID    #REQUIRED
+    rang CDATA #REQUIRED>
+<!ELEMENT nom (#PCDATA)>
+<!ELEMENT prenom (#PCDATA)>
+<!ELEMENT parti (#PCDATA)>
+<!ATTLIST parti sigle CDATA #REQUIRED>
+<!ELEMENT naissance (#PCDATA)>
+<!-- fin absente = président en exercice -->
+<!ELEMENT mandat EMPTY>
+<!ATTLIST mandat
+    debut CDATA #REQUIRED
+    fin   CDATA #IMPLIED>
+<!ELEMENT photo EMPTY>
+<!ATTLIST photo href CDATA #REQUIRED>

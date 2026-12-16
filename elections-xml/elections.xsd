@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- XML Schema : Présidentielle 2024 du Sénégal -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <!-- Types simples -->
+  <xs:simpleType name="entier">
+    <xs:restriction base="xs:nonNegativeInteger"/>
+  </xs:simpleType>
+  <xs:simpleType name="idCandidat">
+    <xs:restriction base="xs:ID"><xs:pattern value="c-[a-z0-9-]+"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="idRegion">
+    <xs:restriction base="xs:ID"><xs:pattern value="r-[a-z0-9-]+"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="idZone">
+    <xs:restriction base="xs:ID"><xs:pattern value="z-[a-z0-9-]+"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="idDepartement">
+    <xs:restriction base="xs:ID"><xs:pattern value="d-[a-z0-9-]+"/></xs:restriction>
+  </xs:simpleType>
+
+  <!-- Statistiques : inscrits obligatoire, votants et nuls facultatifs -->
+  <xs:complexType name="statistiquesType">
+    <xs:attribute name="bureaux"  type="entier" use="optional"/>
+    <xs:attribute name="inscrits" type="entier" use="required"/>
+    <xs:attribute name="votants"  type="entier" use="optional"/>
+    <xs:attribute name="nuls"     type="entier" use="optional"/>
+  </xs:complexType>
+
+  <xs:complexType name="resultatType">
+    <xs:attribute name="candidat" type="xs:IDREF" use="required"/>
+    <xs:attribute name="voix"     type="entier"   use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="resultatsType">
+    <xs:sequence>
+      <xs:element name="resultat" type="resultatType" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Bloc complet (national) -->
+  <xs:group name="scrutin">
+    <xs:sequence>
+      <xs:element name="statistiques" type="statistiquesType"/>
+      <xs:element name="resultats" type="resultatsType">
+        <xs:unique name="candidatUniqueNational">
+          <xs:selector xpath="resultat"/>
+          <xs:field xpath="@candidat"/>
+        </xs:unique>
+      </xs:element>
+    </xs:sequence>
+  </xs:group>
+
+  <!-- Bloc partiel (département, diaspora) -->
+  <xs:group name="scrutinPartiel">
+    <xs:sequence>
+      <xs:element name="statistiques" type="statistiquesType" minOccurs="0"/>
+      <xs:element name="resultats" type="resultatsType" minOccurs="0">
+        <xs:unique name="candidatUniqueParBloc">
+          <xs:selector xpath="resultat"/>
+          <xs:field xpath="@candidat"/>
+        </xs:unique>
+      </xs:element>
+    </xs:sequence>
+  </xs:group>
+
+  <!-- Candidat -->
+  <xs:complexType name="candidatType">
+    <xs:sequence>
+      <xs:element name="nom"    type="xs:string"/>
+      <xs:element name="prenom" type="xs:string"/>
+      <xs:element name="parti">
+        <xs:complexType>
+          <xs:simpleContent>
+            <xs:extension base="xs:string">
+              <xs:attribute name="sigle" type="xs:string" use="required"/>
+            </xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="photo">
+        <xs:complexType>
+          <xs:attribute name="href" type="xs:string" use="required"/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="naissance"  type="xs:date"   minOccurs="0"/>
+      <xs:element name="profession" type="xs:string" minOccurs="0"/>
+      <xs:element name="biographie" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="idCandidat" use="required"/>
+  </xs:complexType>
+
+  <!-- Zone de la diaspora -->
+  <xs:complexType name="zoneType">
+    <xs:sequence>
+      <xs:element name="nom" type="xs:string"/>
+      <xs:group ref="scrutinPartiel"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="idZone" use="required"/>
+  </xs:complexType>
+
+  <!-- Département / Région -->
+  <xs:complexType name="departementType">
+    <xs:sequence>
+      <xs:element name="nom" type="xs:string"/>
+      <xs:group ref="scrutinPartiel"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="idDepartement" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="regionType">
+    <xs:sequence>
+      <xs:element name="nom" type="xs:string"/>
+      <xs:element name="departements">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="departement" type="departementType" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="id" type="idRegion" use="required"/>
+  </xs:complexType>
+
+  <!-- Racine -->
+  <xs:element name="elections">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="election">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="candidats">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="candidat" type="candidatType" maxOccurs="unbounded"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="national">
+                <xs:complexType><xs:group ref="scrutin"/></xs:complexType>
+              </xs:element>
+              <xs:element name="regions">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="region" type="regionType" maxOccurs="unbounded"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="diaspora">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="zone" type="zoneType" maxOccurs="unbounded"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="id"   type="xs:ID"      use="required"/>
+            <xs:attribute name="type" type="xs:string"  fixed="presidentielle"/>
+            <xs:attribute name="tour" type="xs:positiveInteger" use="required"/>
+            <xs:attribute name="date" type="xs:date"    use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

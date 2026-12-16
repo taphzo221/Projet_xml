@@ -1,0 +1,1582 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE elections SYSTEM "elections.dtd">
+<!--
+  Présidentielle du 24 mars 2024 au Sénégal (1er tour).
+  Sources des données nationales : Direction générale des élections (DGE),
+  résultats définitifs proclamés par le Conseil constitutionnel (décision 7/E/2024).
+  Résultats par département et par zone de la diaspora : annexe II du rapport final de la MOE UE
+  (résultats définitifs du Conseil constitutionnel, 28/03/2024) — 46 départements + 8 zones.
+-->
+<elections>
+  <election id="presidentielle-2024" type="presidentielle" tour="1" date="2024-03-24">
+
+    <candidats>
+      <candidat id="c-faye">
+        <nom>Faye</nom>
+        <prenom>Bassirou Diomaye</prenom>
+        <parti sigle="PASTEF">Patriotes africains du Sénégal pour le travail, l'éthique et la fraternité</parti>
+        <photo href="img/faye.jpg"/>
+      </candidat>
+      <candidat id="c-ba">
+        <nom>Ba</nom>
+        <prenom>Amadou</prenom>
+        <parti sigle="APR-Yaakaar">Alliance pour la République - Yaakaar</parti>
+        <photo href="img/ba.jpg"/>
+      </candidat>
+      <candidat id="c-dia">
+        <nom>Dia</nom>
+        <prenom>Aliou Mamadou</prenom>
+        <parti sigle="PUR">Parti de l'unité et du rassemblement</parti>
+        <photo href="img/dia.jpg"/>
+      </candidat>
+      <candidat id="c-sall-khalifa">
+        <nom>Sall</nom>
+        <prenom>Khalifa Ababacar</prenom>
+        <parti sigle="TAXAWU">Taxawu Senegaal</parti>
+        <photo href="img/sall-khalifa.jpg"/>
+      </candidat>
+      <candidat id="c-seck">
+        <nom>Seck</nom>
+        <prenom>Idrissa</prenom>
+        <parti sigle="REWMI">Rewmi</parti>
+        <photo href="img/seck.jpg"/>
+      </candidat>
+      <candidat id="c-sall-thierno">
+        <nom>Sall</nom>
+        <prenom>Thierno Alassane</prenom>
+        <parti sigle="RV">République des Valeurs</parti>
+        <photo href="img/sall-thierno.jpg"/>
+      </candidat>
+      <candidat id="c-camara">
+        <nom>Camara</nom>
+        <prenom>Boubacar</prenom>
+        <parti sigle="PCS">Parti de la construction et de la solidarité - Jengu Tabax</parti>
+        <photo href="img/camara.jpg"/>
+      </candidat>
+      <candidat id="c-ndiaye-aly">
+        <nom>Ndiaye</nom>
+        <prenom>Aly Ngouille</prenom>
+        <parti sigle="IND">Indépendant</parti>
+        <photo href="img/ndiaye-aly.jpg"/>
+      </candidat>
+      <candidat id="c-fall-papa">
+        <nom>Fall</nom>
+        <prenom>Papa Djibril</prenom>
+        <parti sigle="LS-MPR">Les Serviteurs / MPR</parti>
+        <photo href="img/fall-papa.jpg"/>
+      </candidat>
+      <candidat id="c-mboup">
+        <nom>Mboup</nom>
+        <prenom>Serigne</prenom>
+        <parti sigle="IND">Indépendant</parti>
+        <photo href="img/mboup.jpg"/>
+      </candidat>
+      <candidat id="c-ndiaye-daouda">
+        <nom>Ndiaye</nom>
+        <prenom>Daouda</prenom>
+        <parti sigle="IND">Indépendant</parti>
+        <photo href="img/ndiaye-daouda.jpg"/>
+      </candidat>
+      <candidat id="c-fall-dethie">
+        <nom>Fall</nom>
+        <prenom>Déthié</prenom>
+        <parti sigle="PRP">Parti républicain pour le progrès</parti>
+        <photo href="img/fall-dethie.jpg"/>
+      </candidat>
+      <candidat id="c-ngom">
+        <nom>Ngom</nom>
+        <prenom>Anta Babacar</prenom>
+        <parti sigle="ARC">Alternative pour la relève citoyenne</parti>
+        <photo href="img/ngom.jpg"/>
+      </candidat>
+      <candidat id="c-dieye">
+        <nom>Dièye</nom>
+        <prenom>Cheikh Tidiane</prenom>
+        <parti sigle="IND">Indépendant</parti>
+        <photo href="img/dieye.jpg"/>
+      </candidat>
+      <candidat id="c-diao">
+        <nom>Diao</nom>
+        <prenom>El Hadji Mamadou</prenom>
+        <parti sigle="IND">Indépendant</parti>
+        <photo href="img/diao.jpg"/>
+      </candidat>
+      <candidat id="c-diallo">
+        <nom>Diallo</nom>
+        <prenom>Mamadou Lamine</prenom>
+        <parti sigle="TEKKI">Mouvement Tekki</parti>
+        <photo href="img/diallo.jpg"/>
+      </candidat>
+      <candidat id="c-dionne">
+        <nom>Dionne</nom>
+        <prenom>Mahammed Boun Abdallah</prenom>
+        <parti sigle="IND">Indépendant</parti>
+        <photo href="img/dionne.jpg"/>
+      </candidat>
+      <candidat id="c-gakou">
+        <nom>Gakou</nom>
+        <prenom>El Hadji Malick</prenom>
+        <parti sigle="GP">Grand Parti</parti>
+        <photo href="img/gakou.jpg"/>
+      </candidat>
+      <candidat id="c-sy">
+        <nom>Sy</nom>
+        <prenom>Habib</prenom>
+        <parti sigle="IND">Indépendant</parti>
+        <photo href="img/sy.jpg"/>
+      </candidat>
+    </candidats>
+
+    <national>
+      <statistiques inscrits="7371890" votants="4519253" nuls="34125"/>
+      <resultats>
+        <resultat candidat="c-faye" voix="2434751"/>
+        <resultat candidat="c-ba" voix="1605086"/>
+        <resultat candidat="c-dia" voix="125690"/>
+        <resultat candidat="c-sall-khalifa" voix="69760"/>
+        <resultat candidat="c-seck" voix="40286"/>
+        <resultat candidat="c-sall-thierno" voix="25946"/>
+        <resultat candidat="c-camara" voix="23359"/>
+        <resultat candidat="c-ndiaye-aly" voix="20964"/>
+        <resultat candidat="c-fall-papa" voix="18304"/>
+        <resultat candidat="c-mboup" voix="16049"/>
+        <resultat candidat="c-ndiaye-daouda" voix="15895"/>
+        <resultat candidat="c-fall-dethie" voix="15836"/>
+        <resultat candidat="c-ngom" voix="15457"/>
+        <resultat candidat="c-dieye" voix="15172"/>
+        <resultat candidat="c-diao" voix="14591"/>
+        <resultat candidat="c-diallo" voix="9998"/>
+        <resultat candidat="c-dionne" voix="8435"/>
+        <resultat candidat="c-gakou" voix="6343"/>
+        <resultat candidat="c-sy" voix="3206"/>
+      </resultats>
+    </national>
+
+    <regions>
+      <region id="r-dakar">
+        <nom>Dakar</nom>
+        <departements>
+          <departement id="d-dakar">
+            <nom>Dakar</nom>
+            <statistiques bureaux="1275" inscrits="707816" votants="457600" nuls="2206"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="1799"/>
+              <resultat candidat="c-dieye" voix="389"/>
+              <resultat candidat="c-fall-dethie" voix="923"/>
+              <resultat candidat="c-ndiaye-daouda" voix="533"/>
+              <resultat candidat="c-sy" voix="119"/>
+              <resultat candidat="c-sall-khalifa" voix="24306"/>
+              <resultat candidat="c-ngom" voix="1680"/>
+              <resultat candidat="c-ba" voix="118323"/>
+              <resultat candidat="c-seck" voix="3132"/>
+              <resultat candidat="c-dia" voix="10550"/>
+              <resultat candidat="c-mboup" voix="1095"/>
+              <resultat candidat="c-fall-papa" voix="1820"/>
+              <resultat candidat="c-diallo" voix="463"/>
+              <resultat candidat="c-dionne" voix="609"/>
+              <resultat candidat="c-gakou" voix="272"/>
+              <resultat candidat="c-ndiaye-aly" voix="832"/>
+              <resultat candidat="c-diao" voix="479"/>
+              <resultat candidat="c-faye" voix="286846"/>
+              <resultat candidat="c-sall-thierno" voix="1224"/>
+            </resultats>
+          </departement>
+          <departement id="d-guediawaye">
+            <nom>Guédiawaye</nom>
+            <statistiques bureaux="362" inscrits="203274" votants="127953" nuls="586"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="458"/>
+              <resultat candidat="c-dieye" voix="143"/>
+              <resultat candidat="c-fall-dethie" voix="212"/>
+              <resultat candidat="c-ndiaye-daouda" voix="226"/>
+              <resultat candidat="c-sy" voix="38"/>
+              <resultat candidat="c-sall-khalifa" voix="1953"/>
+              <resultat candidat="c-ngom" voix="602"/>
+              <resultat candidat="c-ba" voix="35411"/>
+              <resultat candidat="c-seck" voix="930"/>
+              <resultat candidat="c-dia" voix="4661"/>
+              <resultat candidat="c-mboup" voix="315"/>
+              <resultat candidat="c-fall-papa" voix="735"/>
+              <resultat candidat="c-diallo" voix="91"/>
+              <resultat candidat="c-dionne" voix="107"/>
+              <resultat candidat="c-gakou" voix="1007"/>
+              <resultat candidat="c-ndiaye-aly" voix="294"/>
+              <resultat candidat="c-diao" voix="125"/>
+              <resultat candidat="c-faye" voix="79646"/>
+              <resultat candidat="c-sall-thierno" voix="413"/>
+            </resultats>
+          </departement>
+          <departement id="d-pikine">
+            <nom>Pikine</nom>
+            <statistiques bureaux="695" inscrits="391278" votants="243713" nuls="1214"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="828"/>
+              <resultat candidat="c-dieye" voix="329"/>
+              <resultat candidat="c-fall-dethie" voix="522"/>
+              <resultat candidat="c-ndiaye-daouda" voix="907"/>
+              <resultat candidat="c-sy" voix="100"/>
+              <resultat candidat="c-sall-khalifa" voix="4130"/>
+              <resultat candidat="c-ngom" voix="988"/>
+              <resultat candidat="c-ba" voix="63436"/>
+              <resultat candidat="c-seck" voix="1754"/>
+              <resultat candidat="c-dia" voix="7548"/>
+              <resultat candidat="c-mboup" voix="690"/>
+              <resultat candidat="c-fall-papa" voix="1332"/>
+              <resultat candidat="c-diallo" voix="193"/>
+              <resultat candidat="c-dionne" voix="252"/>
+              <resultat candidat="c-gakou" voix="317"/>
+              <resultat candidat="c-ndiaye-aly" voix="436"/>
+              <resultat candidat="c-diao" voix="342"/>
+              <resultat candidat="c-faye" voix="157931"/>
+              <resultat candidat="c-sall-thierno" voix="464"/>
+            </resultats>
+          </departement>
+          <departement id="d-rufisque">
+            <nom>Rufisque</nom>
+            <statistiques bureaux="524" inscrits="277865" votants="187166" nuls="1028"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="774"/>
+              <resultat candidat="c-dieye" voix="344"/>
+              <resultat candidat="c-fall-dethie" voix="553"/>
+              <resultat candidat="c-ndiaye-daouda" voix="455"/>
+              <resultat candidat="c-sy" voix="122"/>
+              <resultat candidat="c-sall-khalifa" voix="4917"/>
+              <resultat candidat="c-ngom" voix="1019"/>
+              <resultat candidat="c-ba" voix="54922"/>
+              <resultat candidat="c-seck" voix="1237"/>
+              <resultat candidat="c-dia" voix="11928"/>
+              <resultat candidat="c-mboup" voix="513"/>
+              <resultat candidat="c-fall-papa" voix="1150"/>
+              <resultat candidat="c-diallo" voix="191"/>
+              <resultat candidat="c-dionne" voix="333"/>
+              <resultat candidat="c-gakou" voix="121"/>
+              <resultat candidat="c-ndiaye-aly" voix="349"/>
+              <resultat candidat="c-diao" voix="263"/>
+              <resultat candidat="c-faye" voix="106505"/>
+              <resultat candidat="c-sall-thierno" voix="442"/>
+            </resultats>
+          </departement>
+          <departement id="d-keur-massar">
+            <nom>Keur Massar</nom>
+            <statistiques bureaux="452" inscrits="249588" votants="146038" nuls="724"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="589"/>
+              <resultat candidat="c-dieye" voix="249"/>
+              <resultat candidat="c-fall-dethie" voix="306"/>
+              <resultat candidat="c-ndiaye-daouda" voix="339"/>
+              <resultat candidat="c-sy" voix="60"/>
+              <resultat candidat="c-sall-khalifa" voix="2153"/>
+              <resultat candidat="c-ngom" voix="786"/>
+              <resultat candidat="c-ba" voix="35187"/>
+              <resultat candidat="c-seck" voix="1129"/>
+              <resultat candidat="c-dia" voix="8282"/>
+              <resultat candidat="c-mboup" voix="397"/>
+              <resultat candidat="c-fall-papa" voix="808"/>
+              <resultat candidat="c-diallo" voix="127"/>
+              <resultat candidat="c-dionne" voix="196"/>
+              <resultat candidat="c-gakou" voix="226"/>
+              <resultat candidat="c-ndiaye-aly" voix="267"/>
+              <resultat candidat="c-diao" voix="179"/>
+              <resultat candidat="c-faye" voix="93646"/>
+              <resultat candidat="c-sall-thierno" voix="388"/>
+            </resultats>
+          </departement>
+        </departements>
+      </region>
+      <region id="r-diourbel">
+        <nom>Diourbel</nom>
+        <departements>
+          <departement id="d-bambey">
+            <nom>Bambey</nom>
+            <statistiques bureaux="312" inscrits="128264" votants="76719" nuls="631"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="495"/>
+              <resultat candidat="c-dieye" voix="446"/>
+              <resultat candidat="c-fall-dethie" voix="456"/>
+              <resultat candidat="c-ndiaye-daouda" voix="463"/>
+              <resultat candidat="c-sy" voix="82"/>
+              <resultat candidat="c-sall-khalifa" voix="441"/>
+              <resultat candidat="c-ngom" voix="298"/>
+              <resultat candidat="c-ba" voix="19328"/>
+              <resultat candidat="c-seck" voix="578"/>
+              <resultat candidat="c-dia" voix="828"/>
+              <resultat candidat="c-mboup" voix="385"/>
+              <resultat candidat="c-fall-papa" voix="550"/>
+              <resultat candidat="c-diallo" voix="167"/>
+              <resultat candidat="c-dionne" voix="168"/>
+              <resultat candidat="c-gakou" voix="108"/>
+              <resultat candidat="c-ndiaye-aly" voix="318"/>
+              <resultat candidat="c-diao" voix="217"/>
+              <resultat candidat="c-faye" voix="50245"/>
+              <resultat candidat="c-sall-thierno" voix="515"/>
+            </resultats>
+          </departement>
+          <departement id="d-diourbel">
+            <nom>Diourbel</nom>
+            <statistiques bureaux="293" inscrits="124483" votants="74906" nuls="583"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="474"/>
+              <resultat candidat="c-dieye" voix="422"/>
+              <resultat candidat="c-fall-dethie" voix="279"/>
+              <resultat candidat="c-ndiaye-daouda" voix="407"/>
+              <resultat candidat="c-sy" voix="73"/>
+              <resultat candidat="c-sall-khalifa" voix="1075"/>
+              <resultat candidat="c-ngom" voix="519"/>
+              <resultat candidat="c-ba" voix="23052"/>
+              <resultat candidat="c-seck" voix="417"/>
+              <resultat candidat="c-dia" voix="568"/>
+              <resultat candidat="c-mboup" voix="371"/>
+              <resultat candidat="c-fall-papa" voix="304"/>
+              <resultat candidat="c-diallo" voix="354"/>
+              <resultat candidat="c-dionne" voix="263"/>
+              <resultat candidat="c-gakou" voix="81"/>
+              <resultat candidat="c-ndiaye-aly" voix="287"/>
+              <resultat candidat="c-diao" voix="191"/>
+              <resultat candidat="c-faye" voix="44809"/>
+              <resultat candidat="c-sall-thierno" voix="377"/>
+            </resultats>
+          </departement>
+          <departement id="d-mbacke">
+            <nom>Mbacké</nom>
+            <statistiques bureaux="833" inscrits="383046" votants="217979" nuls="1541"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="841"/>
+              <resultat candidat="c-dieye" voix="792"/>
+              <resultat candidat="c-fall-dethie" voix="432"/>
+              <resultat candidat="c-ndiaye-daouda" voix="929"/>
+              <resultat candidat="c-sy" voix="128"/>
+              <resultat candidat="c-sall-khalifa" voix="732"/>
+              <resultat candidat="c-ngom" voix="516"/>
+              <resultat candidat="c-ba" voix="31799"/>
+              <resultat candidat="c-seck" voix="958"/>
+              <resultat candidat="c-dia" voix="808"/>
+              <resultat candidat="c-mboup" voix="2005"/>
+              <resultat candidat="c-fall-papa" voix="1704"/>
+              <resultat candidat="c-diallo" voix="321"/>
+              <resultat candidat="c-dionne" voix="308"/>
+              <resultat candidat="c-gakou" voix="222"/>
+              <resultat candidat="c-ndiaye-aly" voix="474"/>
+              <resultat candidat="c-diao" voix="350"/>
+              <resultat candidat="c-faye" voix="172053"/>
+              <resultat candidat="c-sall-thierno" voix="1066"/>
+            </resultats>
+          </departement>
+        </departements>
+      </region>
+      <region id="r-fatick">
+        <nom>Fatick</nom>
+        <departements>
+          <departement id="d-fatick">
+            <nom>Fatick</nom>
+            <statistiques bureaux="398" inscrits="171291" votants="93067" nuls="680"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="907"/>
+              <resultat candidat="c-dieye" voix="402"/>
+              <resultat candidat="c-fall-dethie" voix="603"/>
+              <resultat candidat="c-ndiaye-daouda" voix="381"/>
+              <resultat candidat="c-sy" voix="108"/>
+              <resultat candidat="c-sall-khalifa" voix="1968"/>
+              <resultat candidat="c-ngom" voix="292"/>
+              <resultat candidat="c-ba" voix="44673"/>
+              <resultat candidat="c-seck" voix="391"/>
+              <resultat candidat="c-dia" voix="1020"/>
+              <resultat candidat="c-mboup" voix="304"/>
+              <resultat candidat="c-fall-papa" voix="424"/>
+              <resultat candidat="c-diallo" voix="316"/>
+              <resultat candidat="c-dionne" voix="284"/>
+              <resultat candidat="c-gakou" voix="216"/>
+              <resultat candidat="c-ndiaye-aly" voix="231"/>
+              <resultat candidat="c-diao" voix="243"/>
+              <resultat candidat="c-faye" voix="38813"/>
+              <resultat candidat="c-sall-thierno" voix="811"/>
+            </resultats>
+          </departement>
+          <departement id="d-foundiougne">
+            <nom>Foundiougne</nom>
+            <statistiques bureaux="320" inscrits="130217" votants="79455" nuls="587"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="564"/>
+              <resultat candidat="c-dieye" voix="455"/>
+              <resultat candidat="c-fall-dethie" voix="304"/>
+              <resultat candidat="c-ndiaye-daouda" voix="455"/>
+              <resultat candidat="c-sy" voix="82"/>
+              <resultat candidat="c-sall-khalifa" voix="1035"/>
+              <resultat candidat="c-ngom" voix="170"/>
+              <resultat candidat="c-ba" voix="36492"/>
+              <resultat candidat="c-seck" voix="241"/>
+              <resultat candidat="c-dia" voix="1098"/>
+              <resultat candidat="c-mboup" voix="294"/>
+              <resultat candidat="c-fall-papa" voix="309"/>
+              <resultat candidat="c-diallo" voix="244"/>
+              <resultat candidat="c-dionne" voix="161"/>
+              <resultat candidat="c-gakou" voix="91"/>
+              <resultat candidat="c-ndiaye-aly" voix="100"/>
+              <resultat candidat="c-diao" voix="222"/>
+              <resultat candidat="c-faye" voix="35927"/>
+              <resultat candidat="c-sall-thierno" voix="624"/>
+            </resultats>
+          </departement>
+          <departement id="d-gossas">
+            <nom>Gossas</nom>
+            <statistiques bureaux="131" inscrits="47017" votants="28482" nuls="954"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="157"/>
+              <resultat candidat="c-dieye" voix="138"/>
+              <resultat candidat="c-fall-dethie" voix="158"/>
+              <resultat candidat="c-ndiaye-daouda" voix="138"/>
+              <resultat candidat="c-sy" voix="34"/>
+              <resultat candidat="c-sall-khalifa" voix="138"/>
+              <resultat candidat="c-ngom" voix="90"/>
+              <resultat candidat="c-ba" voix="11643"/>
+              <resultat candidat="c-seck" voix="85"/>
+              <resultat candidat="c-dia" voix="317"/>
+              <resultat candidat="c-mboup" voix="135"/>
+              <resultat candidat="c-fall-papa" voix="122"/>
+              <resultat candidat="c-diallo" voix="169"/>
+              <resultat candidat="c-dionne" voix="771"/>
+              <resultat candidat="c-gakou" voix="45"/>
+              <resultat candidat="c-ndiaye-aly" voix="66"/>
+              <resultat candidat="c-diao" voix="66"/>
+              <resultat candidat="c-faye" voix="13046"/>
+              <resultat candidat="c-sall-thierno" voix="210"/>
+            </resultats>
+          </departement>
+        </departements>
+      </region>
+      <region id="r-kaffrine">
+        <nom>Kaffrine</nom>
+        <departements>
+          <departement id="d-birkilane">
+            <nom>Birkilane</nom>
+            <statistiques bureaux="127" inscrits="51085" votants="34150" nuls="223"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="233"/>
+              <resultat candidat="c-dieye" voix="234"/>
+              <resultat candidat="c-fall-dethie" voix="137"/>
+              <resultat candidat="c-ndiaye-daouda" voix="190"/>
+              <resultat candidat="c-sy" voix="28"/>
+              <resultat candidat="c-sall-khalifa" voix="197"/>
+              <resultat candidat="c-ngom" voix="57"/>
+              <resultat candidat="c-ba" voix="12899"/>
+              <resultat candidat="c-seck" voix="81"/>
+              <resultat candidat="c-dia" voix="559"/>
+              <resultat candidat="c-mboup" voix="152"/>
+              <resultat candidat="c-fall-papa" voix="69"/>
+              <resultat candidat="c-diallo" voix="102"/>
+              <resultat candidat="c-dionne" voix="57"/>
+              <resultat candidat="c-gakou" voix="46"/>
+              <resultat candidat="c-ndiaye-aly" voix="40"/>
+              <resultat candidat="c-diao" voix="83"/>
+              <resultat candidat="c-faye" voix="18535"/>
+              <resultat candidat="c-sall-thierno" voix="228"/>
+            </resultats>
+          </departement>
+          <departement id="d-kaffrine">
+            <nom>Kaffrine</nom>
+            <statistiques bureaux="229" inscrits="98791" votants="66520" nuls="577"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="457"/>
+              <resultat candidat="c-dieye" voix="391"/>
+              <resultat candidat="c-fall-dethie" voix="239"/>
+              <resultat candidat="c-ndiaye-daouda" voix="562"/>
+              <resultat candidat="c-sy" voix="67"/>
+              <resultat candidat="c-sall-khalifa" voix="315"/>
+              <resultat candidat="c-ngom" voix="200"/>
+              <resultat candidat="c-ba" voix="26468"/>
+              <resultat candidat="c-seck" voix="105"/>
+              <resultat candidat="c-dia" voix="2127"/>
+              <resultat candidat="c-mboup" voix="294"/>
+              <resultat candidat="c-fall-papa" voix="186"/>
+              <resultat candidat="c-diallo" voix="223"/>
+              <resultat candidat="c-dionne" voix="159"/>
+              <resultat candidat="c-gakou" voix="141"/>
+              <resultat candidat="c-ndiaye-aly" voix="268"/>
+              <resultat candidat="c-diao" voix="173"/>
+              <resultat candidat="c-faye" voix="33107"/>
+              <resultat candidat="c-sall-thierno" voix="461"/>
+            </resultats>
+          </departement>
+          <departement id="d-koungheul">
+            <nom>Koungheul</nom>
+            <statistiques bureaux="200" inscrits="77835" votants="51191" nuls="537"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="544"/>
+              <resultat candidat="c-dieye" voix="277"/>
+              <resultat candidat="c-fall-dethie" voix="182"/>
+              <resultat candidat="c-ndiaye-daouda" voix="253"/>
+              <resultat candidat="c-sy" voix="54"/>
+              <resultat candidat="c-sall-khalifa" voix="554"/>
+              <resultat candidat="c-ngom" voix="53"/>
+              <resultat candidat="c-ba" voix="23312"/>
+              <resultat candidat="c-seck" voix="87"/>
+              <resultat candidat="c-dia" voix="301"/>
+              <resultat candidat="c-mboup" voix="186"/>
+              <resultat candidat="c-fall-papa" voix="100"/>
+              <resultat candidat="c-diallo" voix="166"/>
+              <resultat candidat="c-dionne" voix="89"/>
+              <resultat candidat="c-gakou" voix="100"/>
+              <resultat candidat="c-ndiaye-aly" voix="2336"/>
+              <resultat candidat="c-diao" voix="116"/>
+              <resultat candidat="c-faye" voix="21591"/>
+              <resultat candidat="c-sall-thierno" voix="353"/>
+            </resultats>
+          </departement>
+          <departement id="d-malem-hodar">
+            <nom>Malem Hodar</nom>
+            <statistiques bureaux="116" inscrits="40413" votants="26701" nuls="265"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="184"/>
+              <resultat candidat="c-dieye" voix="177"/>
+              <resultat candidat="c-fall-dethie" voix="108"/>
+              <resultat candidat="c-ndiaye-daouda" voix="152"/>
+              <resultat candidat="c-sy" voix="43"/>
+              <resultat candidat="c-sall-khalifa" voix="303"/>
+              <resultat candidat="c-ngom" voix="33"/>
+              <resultat candidat="c-ba" voix="11454"/>
+              <resultat candidat="c-seck" voix="47"/>
+              <resultat candidat="c-dia" voix="1132"/>
+              <resultat candidat="c-mboup" voix="104"/>
+              <resultat candidat="c-fall-papa" voix="78"/>
+              <resultat candidat="c-diallo" voix="92"/>
+              <resultat candidat="c-dionne" voix="65"/>
+              <resultat candidat="c-gakou" voix="107"/>
+              <resultat candidat="c-ndiaye-aly" voix="121"/>
+              <resultat candidat="c-diao" voix="61"/>
+              <resultat candidat="c-faye" voix="11980"/>
+              <resultat candidat="c-sall-thierno" voix="195"/>
+            </resultats>
+          </departement>
+        </departements>
+      </region>
+      <region id="r-kaolack">
+        <nom>Kaolack</nom>
+        <departements>
+          <departement id="d-guinguineo">
+            <nom>Guinguinéo</nom>
+            <statistiques bureaux="152" inscrits="58558" votants="37121" nuls="220"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="464"/>
+              <resultat candidat="c-dieye" voix="151"/>
+              <resultat candidat="c-fall-dethie" voix="166"/>
+              <resultat candidat="c-ndiaye-daouda" voix="162"/>
+              <resultat candidat="c-sy" voix="27"/>
+              <resultat candidat="c-sall-khalifa" voix="988"/>
+              <resultat candidat="c-ngom" voix="57"/>
+              <resultat candidat="c-ba" voix="14584"/>
+              <resultat candidat="c-seck" voix="98"/>
+              <resultat candidat="c-dia" voix="1714"/>
+              <resultat candidat="c-mboup" voix="150"/>
+              <resultat candidat="c-fall-papa" voix="148"/>
+              <resultat candidat="c-diallo" voix="108"/>
+              <resultat candidat="c-dionne" voix="87"/>
+              <resultat candidat="c-gakou" voix="45"/>
+              <resultat candidat="c-ndiaye-aly" voix="84"/>
+              <resultat candidat="c-diao" voix="197"/>
+              <resultat candidat="c-faye" voix="17481"/>
+              <resultat candidat="c-sall-thierno" voix="190"/>
+            </resultats>
+          </departement>
+          <departement id="d-kaolack">
+            <nom>Kaolack</nom>
+            <statistiques bureaux="531" inscrits="253829" votants="147752" nuls="953"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="646"/>
+              <resultat candidat="c-dieye" voix="499"/>
+              <resultat candidat="c-fall-dethie" voix="1476"/>
+              <resultat candidat="c-ndiaye-daouda" voix="503"/>
+              <resultat candidat="c-sy" voix="132"/>
+              <resultat candidat="c-sall-khalifa" voix="1165"/>
+              <resultat candidat="c-ngom" voix="283"/>
+              <resultat candidat="c-ba" voix="51719"/>
+              <resultat candidat="c-seck" voix="1179"/>
+              <resultat candidat="c-dia" voix="2119"/>
+              <resultat candidat="c-mboup" voix="1509"/>
+              <resultat candidat="c-fall-papa" voix="558"/>
+              <resultat candidat="c-diallo" voix="385"/>
+              <resultat candidat="c-dionne" voix="342"/>
+              <resultat candidat="c-gakou" voix="138"/>
+              <resultat candidat="c-ndiaye-aly" voix="199"/>
+              <resultat candidat="c-diao" voix="284"/>
+              <resultat candidat="c-faye" voix="82960"/>
+              <resultat candidat="c-sall-thierno" voix="703"/>
+            </resultats>
+          </departement>
+          <departement id="d-nioro-du-rip">
+            <nom>Nioro du Rip</nom>
+            <statistiques bureaux="372" inscrits="152050" votants="100153" nuls="788"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="842"/>
+              <resultat candidat="c-dieye" voix="639"/>
+              <resultat candidat="c-fall-dethie" voix="405"/>
+              <resultat candidat="c-ndiaye-daouda" voix="686"/>
+              <resultat candidat="c-sy" voix="103"/>
+              <resultat candidat="c-sall-khalifa" voix="723"/>
+              <resultat candidat="c-ngom" voix="359"/>
+              <resultat candidat="c-ba" voix="40058"/>
+              <resultat candidat="c-seck" voix="228"/>
+              <resultat candidat="c-dia" voix="718"/>
+              <resultat candidat="c-mboup" voix="575"/>
+              <resultat candidat="c-fall-papa" voix="264"/>
+              <resultat candidat="c-diallo" voix="303"/>
+              <resultat candidat="c-dionne" voix="241"/>
+              <resultat candidat="c-gakou" voix="102"/>
+              <resultat candidat="c-ndiaye-aly" voix="399"/>
+              <resultat candidat="c-diao" voix="179"/>
+              <resultat candidat="c-faye" voix="51702"/>
+              <resultat candidat="c-sall-thierno" voix="839"/>
+            </resultats>
+          </departement>
+        </departements>
+      </region>
+      <region id="r-kedougou">
+        <nom>Kédougou</nom>
+        <departements>
+          <departement id="d-kedougou">
+            <nom>Kédougou</nom>
+            <statistiques bureaux="116" inscrits="41434" votants="23609" nuls="305"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="334"/>
+              <resultat candidat="c-dieye" voix="242"/>
+              <resultat candidat="c-fall-dethie" voix="147"/>
+              <resultat candidat="c-ndiaye-daouda" voix="158"/>
+              <resultat candidat="c-sy" voix="52"/>
+              <resultat candidat="c-sall-khalifa" voix="257"/>
+              <resultat candidat="c-ngom" voix="59"/>
+              <resultat candidat="c-ba" voix="10833"/>
+              <resultat candidat="c-seck" voix="128"/>
+              <resultat candidat="c-dia" voix="99"/>
+              <resultat candidat="c-mboup" voix="129"/>
+              <resultat candidat="c-fall-papa" voix="47"/>
+              <resultat candidat="c-diallo" voix="137"/>
+              <resultat candidat="c-dionne" voix="72"/>
+              <resultat candidat="c-gakou" voix="39"/>
+              <resultat candidat="c-ndiaye-aly" voix="65"/>
+              <resultat candidat="c-diao" voix="139"/>
+              <resultat candidat="c-faye" voix="10064"/>
+              <resultat candidat="c-sall-thierno" voix="303"/>
+            </resultats>
+          </departement>
+          <departement id="d-salemata">
+            <nom>Salémata</nom>
+            <statistiques bureaux="34" inscrits="11481" votants="6866" nuls="76"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="129"/>
+              <resultat candidat="c-dieye" voix="71"/>
+              <resultat candidat="c-fall-dethie" voix="64"/>
+              <resultat candidat="c-ndiaye-daouda" voix="62"/>
+              <resultat candidat="c-sy" voix="16"/>
+              <resultat candidat="c-sall-khalifa" voix="77"/>
+              <resultat candidat="c-ngom" voix="19"/>
+              <resultat candidat="c-ba" voix="4166"/>
+              <resultat candidat="c-seck" voix="67"/>
+              <resultat candidat="c-dia" voix="43"/>
+              <resultat candidat="c-mboup" voix="24"/>
+              <resultat candidat="c-fall-papa" voix="13"/>
+              <resultat candidat="c-diallo" voix="27"/>
+              <resultat candidat="c-dionne" voix="17"/>
+              <resultat candidat="c-gakou" voix="22"/>
+              <resultat candidat="c-ndiaye-aly" voix="24"/>
+              <resultat candidat="c-diao" voix="22"/>
+              <resultat candidat="c-faye" voix="1826"/>
+              <resultat candidat="c-sall-thierno" voix="101"/>
+            </resultats>
+          </departement>
+          <departement id="d-saraya">
+            <nom>Saraya</nom>
+            <statistiques bureaux="73" inscrits="19498" votants="11978" nuls="132"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="168"/>
+              <resultat candidat="c-dieye" voix="177"/>
+              <resultat candidat="c-fall-dethie" voix="101"/>
+              <resultat candidat="c-ndiaye-daouda" voix="73"/>
+              <resultat candidat="c-sy" voix="14"/>
+              <resultat candidat="c-sall-khalifa" voix="63"/>
+              <resultat candidat="c-ngom" voix="44"/>
+              <resultat candidat="c-ba" voix="3668"/>
+              <resultat candidat="c-seck" voix="44"/>
+              <resultat candidat="c-dia" voix="32"/>
+              <resultat candidat="c-mboup" voix="58"/>
+              <resultat candidat="c-fall-papa" voix="16"/>
+              <resultat candidat="c-diallo" voix="63"/>
+              <resultat candidat="c-dionne" voix="30"/>
+              <resultat candidat="c-gakou" voix="26"/>
+              <resultat candidat="c-ndiaye-aly" voix="22"/>
+              <resultat candidat="c-diao" voix="67"/>
+              <resultat candidat="c-faye" voix="7012"/>
+              <resultat candidat="c-sall-thierno" voix="168"/>
+            </resultats>
+          </departement>
+        </departements>
+      </region>
+      <region id="r-kolda">
+        <nom>Kolda</nom>
+        <departements>
+          <departement id="d-kolda">
+            <nom>Kolda</nom>
+            <statistiques bureaux="273" inscrits="106611" votants="68863" nuls="598"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="579"/>
+              <resultat candidat="c-dieye" voix="347"/>
+              <resultat candidat="c-fall-dethie" voix="393"/>
+              <resultat candidat="c-ndiaye-daouda" voix="320"/>
+              <resultat candidat="c-sy" voix="69"/>
+              <resultat candidat="c-sall-khalifa" voix="532"/>
+              <resultat candidat="c-ngom" voix="239"/>
+              <resultat candidat="c-ba" voix="28390"/>
+              <resultat candidat="c-seck" voix="458"/>
+              <resultat candidat="c-dia" voix="326"/>
+              <resultat candidat="c-mboup" voix="408"/>
+              <resultat candidat="c-fall-papa" voix="98"/>
+              <resultat candidat="c-diallo" voix="230"/>
+              <resultat candidat="c-dionne" voix="118"/>
+              <resultat candidat="c-gakou" voix="102"/>
+              <resultat candidat="c-ndiaye-aly" voix="98"/>
+              <resultat candidat="c-diao" voix="4645"/>
+              <resultat candidat="c-faye" voix="30256"/>
+              <resultat candidat="c-sall-thierno" voix="657"/>
+            </resultats>
+          </departement>
+          <departement id="d-medina-yoro-foulah">
+            <nom>Médina Yoro Foulah</nom>
+            <statistiques bureaux="120" inscrits="46254" votants="31479" nuls="419"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="311"/>
+              <resultat candidat="c-dieye" voix="286"/>
+              <resultat candidat="c-fall-dethie" voix="205"/>
+              <resultat candidat="c-ndiaye-daouda" voix="241"/>
+              <resultat candidat="c-sy" voix="42"/>
+              <resultat candidat="c-sall-khalifa" voix="306"/>
+              <resultat candidat="c-ngom" voix="110"/>
+              <resultat candidat="c-ba" voix="14067"/>
+              <resultat candidat="c-seck" voix="106"/>
+              <resultat candidat="c-dia" voix="67"/>
+              <resultat candidat="c-mboup" voix="201"/>
+              <resultat candidat="c-fall-papa" voix="32"/>
+              <resultat candidat="c-diallo" voix="181"/>
+              <resultat candidat="c-dionne" voix="50"/>
+              <resultat candidat="c-gakou" voix="83"/>
+              <resultat candidat="c-ndiaye-aly" voix="70"/>
+              <resultat candidat="c-diao" voix="768"/>
+              <resultat candidat="c-faye" voix="13540"/>
+              <resultat candidat="c-sall-thierno" voix="394"/>
+            </resultats>
+          </departement>
+          <departement id="d-velingara">
+            <nom>Vélingara</nom>
+            <statistiques bureaux="302" inscrits="112746" votants="72671" nuls="906"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="667"/>
+              <resultat candidat="c-dieye" voix="588"/>
+              <resultat candidat="c-fall-dethie" voix="564"/>
+              <resultat candidat="c-ndiaye-daouda" voix="393"/>
+              <resultat candidat="c-sy" voix="105"/>
+              <resultat candidat="c-sall-khalifa" voix="388"/>
+              <resultat candidat="c-ngom" voix="103"/>
+              <resultat candidat="c-ba" voix="36455"/>
+              <resultat candidat="c-seck" voix="169"/>
+              <resultat candidat="c-dia" voix="332"/>
+              <resultat candidat="c-mboup" voix="254"/>
+              <resultat candidat="c-fall-papa" voix="110"/>
+              <resultat candidat="c-diallo" voix="295"/>
+              <resultat candidat="c-dionne" voix="123"/>
+              <resultat candidat="c-gakou" voix="162"/>
+              <resultat candidat="c-ndiaye-aly" voix="249"/>
+              <resultat candidat="c-diao" voix="1279"/>
+              <resultat candidat="c-faye" voix="28563"/>
+              <resultat candidat="c-sall-thierno" voix="966"/>
+            </resultats>
+          </departement>
+        </departements>
+      </region>
+      <region id="r-louga">
+        <nom>Louga</nom>
+        <departements>
+          <departement id="d-kebemer">
+            <nom>Kébémer</nom>
+            <statistiques bureaux="348" inscrits="133832" votants="84990" nuls="679"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="541"/>
+              <resultat candidat="c-dieye" voix="452"/>
+              <resultat candidat="c-fall-dethie" voix="284"/>
+              <resultat candidat="c-ndiaye-daouda" voix="498"/>
+              <resultat candidat="c-sy" voix="65"/>
+              <resultat candidat="c-sall-khalifa" voix="528"/>
+              <resultat candidat="c-ngom" voix="214"/>
+              <resultat candidat="c-ba" voix="27661"/>
+              <resultat candidat="c-seck" voix="260"/>
+              <resultat candidat="c-dia" voix="2082"/>
+              <resultat candidat="c-mboup" voix="395"/>
+              <resultat candidat="c-fall-papa" voix="335"/>
+              <resultat candidat="c-diallo" voix="319"/>
+              <resultat candidat="c-dionne" voix="208"/>
+              <resultat candidat="c-gakou" voix="90"/>
+              <resultat candidat="c-ndiaye-aly" voix="163"/>
+              <resultat candidat="c-diao" voix="180"/>
+              <resultat candidat="c-faye" voix="49443"/>
+              <resultat candidat="c-sall-thierno" voix="593"/>
+            </resultats>
+          </departement>
+          <departement id="d-linguere">
+            <nom>Linguère</nom>
+            <statistiques bureaux="356" inscrits="133089" votants="79043" nuls="891"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="509"/>
+              <resultat candidat="c-dieye" voix="275"/>
+              <resultat candidat="c-fall-dethie" voix="302"/>
+              <resultat candidat="c-ndiaye-daouda" voix="235"/>
+              <resultat candidat="c-sy" voix="119"/>
+              <resultat candidat="c-sall-khalifa" voix="882"/>
+              <resultat candidat="c-ngom" voix="93"/>
+              <resultat candidat="c-ba" voix="42782"/>
+              <resultat candidat="c-seck" voix="573"/>
+              <resultat candidat="c-dia" voix="1038"/>
+              <resultat candidat="c-mboup" voix="180"/>
+              <resultat candidat="c-fall-papa" voix="120"/>
+              <resultat candidat="c-diallo" voix="321"/>
+              <resultat candidat="c-dionne" voix="120"/>
+              <resultat candidat="c-gakou" voix="198"/>
+              <resultat candidat="c-ndiaye-aly" voix="7381"/>
+              <resultat candidat="c-diao" voix="233"/>
+              <resultat candidat="c-faye" voix="22449"/>
+              <resultat candidat="c-sall-thierno" voix="342"/>
+            </resultats>
+          </departement>
+          <departement id="d-louga">
+            <nom>Louga</nom>
+            <statistiques bureaux="498" inscrits="193718" votants="125760" nuls="1017"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="557"/>
+              <resultat candidat="c-dieye" voix="467"/>
+              <resultat candidat="c-fall-dethie" voix="417"/>
+              <resultat candidat="c-ndiaye-daouda" voix="764"/>
+              <resultat candidat="c-sy" voix="112"/>
+              <resultat candidat="c-sall-khalifa" voix="2135"/>
+              <resultat candidat="c-ngom" voix="200"/>
+              <resultat candidat="c-ba" voix="46120"/>
+              <resultat candidat="c-seck" voix="595"/>
+              <resultat candidat="c-dia" voix="13525"/>
+              <resultat candidat="c-mboup" voix="575"/>
+              <resultat candidat="c-fall-papa" voix="362"/>
+              <resultat candidat="c-diallo" voix="424"/>
+              <resultat candidat="c-dionne" voix="387"/>
+              <resultat candidat="c-gakou" voix="103"/>
+              <resultat candidat="c-ndiaye-aly" voix="199"/>
+              <resultat candidat="c-diao" voix="208"/>
+              <resultat candidat="c-faye" voix="57021"/>
+              <resultat candidat="c-sall-thierno" voix="572"/>
+            </resultats>
+          </departement>
+        </departements>
+      </region>
+      <region id="r-matam">
+        <nom>Matam</nom>
+        <departements>
+          <departement id="d-kanel">
+            <nom>Kanel</nom>
+            <statistiques bureaux="253" inscrits="117723" votants="65345" nuls="872"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="252"/>
+              <resultat candidat="c-dieye" voix="105"/>
+              <resultat candidat="c-fall-dethie" voix="230"/>
+              <resultat candidat="c-ndiaye-daouda" voix="109"/>
+              <resultat candidat="c-sy" voix="37"/>
+              <resultat candidat="c-sall-khalifa" voix="252"/>
+              <resultat candidat="c-ngom" voix="198"/>
+              <resultat candidat="c-ba" voix="56542"/>
+              <resultat candidat="c-seck" voix="125"/>
+              <resultat candidat="c-dia" voix="110"/>
+              <resultat candidat="c-mboup" voix="54"/>
+              <resultat candidat="c-fall-papa" voix="53"/>
+              <resultat candidat="c-diallo" voix="185"/>
+              <resultat candidat="c-dionne" voix="47"/>
+              <resultat candidat="c-gakou" voix="41"/>
+              <resultat candidat="c-ndiaye-aly" voix="71"/>
+              <resultat candidat="c-diao" voix="150"/>
+              <resultat candidat="c-faye" voix="5644"/>
+              <resultat candidat="c-sall-thierno" voix="268"/>
+            </resultats>
+          </departement>
+          <departement id="d-matam">
+            <nom>Matam</nom>
+            <statistiques bureaux="350" inscrits="170744" votants="101594" nuls="1133"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="315"/>
+              <resultat candidat="c-dieye" voix="129"/>
+              <resultat candidat="c-fall-dethie" voix="114"/>
+              <resultat candidat="c-ndiaye-daouda" voix="130"/>
+              <resultat candidat="c-sy" voix="37"/>
+              <resultat candidat="c-sall-khalifa" voix="338"/>
+              <resultat candidat="c-ngom" voix="183"/>
+              <resultat candidat="c-ba" voix="86730"/>
+              <resultat candidat="c-seck" voix="461"/>
+              <resultat candidat="c-dia" voix="247"/>
+              <resultat candidat="c-mboup" voix="75"/>
+              <resultat candidat="c-fall-papa" voix="80"/>
+              <resultat candidat="c-diallo" voix="168"/>
+              <resultat candidat="c-dionne" voix="59"/>
+              <resultat candidat="c-gakou" voix="36"/>
+              <resultat candidat="c-ndiaye-aly" voix="240"/>
+              <resultat candidat="c-diao" voix="119"/>
+              <resultat candidat="c-faye" voix="10620"/>
+              <resultat candidat="c-sall-thierno" voix="380"/>
+            </resultats>
+          </departement>
+          <departement id="d-ranerou-ferlo">
+            <nom>Ranérou Ferlo</nom>
+            <statistiques bureaux="71" inscrits="27396" votants="15868" nuls="269"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="86"/>
+              <resultat candidat="c-dieye" voix="60"/>
+              <resultat candidat="c-fall-dethie" voix="44"/>
+              <resultat candidat="c-ndiaye-daouda" voix="54"/>
+              <resultat candidat="c-sy" voix="26"/>
+              <resultat candidat="c-sall-khalifa" voix="38"/>
+              <resultat candidat="c-ngom" voix="346"/>
+              <resultat candidat="c-ba" voix="12576"/>
+              <resultat candidat="c-seck" voix="28"/>
+              <resultat candidat="c-dia" voix="53"/>
+              <resultat candidat="c-mboup" voix="18"/>
+              <resultat candidat="c-fall-papa" voix="18"/>
+              <resultat candidat="c-diallo" voix="91"/>
+              <resultat candidat="c-dionne" voix="92"/>
+              <resultat candidat="c-gakou" voix="14"/>
+              <resultat candidat="c-ndiaye-aly" voix="367"/>
+              <resultat candidat="c-diao" voix="91"/>
+              <resultat candidat="c-faye" voix="1239"/>
+              <resultat candidat="c-sall-thierno" voix="358"/>
+            </resultats>
+          </departement>
+        </departements>
+      </region>
+      <region id="r-saint-louis">
+        <nom>Saint-Louis</nom>
+        <departements>
+          <departement id="d-dagana">
+            <nom>Dagana</nom>
+            <statistiques bureaux="337" inscrits="150197" votants="93044" nuls="673"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="435"/>
+              <resultat candidat="c-dieye" voix="289"/>
+              <resultat candidat="c-fall-dethie" voix="261"/>
+              <resultat candidat="c-ndiaye-daouda" voix="313"/>
+              <resultat candidat="c-sy" voix="83"/>
+              <resultat candidat="c-sall-khalifa" voix="1652"/>
+              <resultat candidat="c-ngom" voix="747"/>
+              <resultat candidat="c-ba" voix="46622"/>
+              <resultat candidat="c-seck" voix="370"/>
+              <resultat candidat="c-dia" voix="4332"/>
+              <resultat candidat="c-mboup" voix="225"/>
+              <resultat candidat="c-fall-papa" voix="262"/>
+              <resultat candidat="c-diallo" voix="237"/>
+              <resultat candidat="c-dionne" voix="206"/>
+              <resultat candidat="c-gakou" voix="174"/>
+              <resultat candidat="c-ndiaye-aly" voix="167"/>
+              <resultat candidat="c-diao" voix="193"/>
+              <resultat candidat="c-faye" voix="35462"/>
+              <resultat candidat="c-sall-thierno" voix="341"/>
+            </resultats>
+          </departement>
+          <departement id="d-podor">
+            <nom>Podor</nom>
+            <statistiques bureaux="521" inscrits="237079" votants="135282" nuls="1347"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="476"/>
+              <resultat candidat="c-dieye" voix="255"/>
+              <resultat candidat="c-fall-dethie" voix="343"/>
+              <resultat candidat="c-ndiaye-daouda" voix="336"/>
+              <resultat candidat="c-sy" voix="94"/>
+              <resultat candidat="c-sall-khalifa" voix="487"/>
+              <resultat candidat="c-ngom" voix="372"/>
+              <resultat candidat="c-ba" voix="117001"/>
+              <resultat candidat="c-seck" voix="507"/>
+              <resultat candidat="c-dia" voix="997"/>
+              <resultat candidat="c-mboup" voix="93"/>
+              <resultat candidat="c-fall-papa" voix="87"/>
+              <resultat candidat="c-diallo" voix="356"/>
+              <resultat candidat="c-dionne" voix="105"/>
+              <resultat candidat="c-gakou" voix="74"/>
+              <resultat candidat="c-ndiaye-aly" voix="110"/>
+              <resultat candidat="c-diao" voix="197"/>
+              <resultat candidat="c-faye" voix="10941"/>
+              <resultat candidat="c-sall-thierno" voix="1104"/>
+            </resultats>
+          </departement>
+          <departement id="d-saint-louis">
+            <nom>Saint-Louis</nom>
+            <statistiques bureaux="341" inscrits="176366" votants="111234" nuls="630"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="576"/>
+              <resultat candidat="c-dieye" voix="245"/>
+              <resultat candidat="c-fall-dethie" voix="800"/>
+              <resultat candidat="c-ndiaye-daouda" voix="251"/>
+              <resultat candidat="c-sy" voix="65"/>
+              <resultat candidat="c-sall-khalifa" voix="1734"/>
+              <resultat candidat="c-ngom" voix="354"/>
+              <resultat candidat="c-ba" voix="36575"/>
+              <resultat candidat="c-seck" voix="354"/>
+              <resultat candidat="c-dia" voix="5203"/>
+              <resultat candidat="c-mboup" voix="226"/>
+              <resultat candidat="c-fall-papa" voix="426"/>
+              <resultat candidat="c-diallo" voix="172"/>
+              <resultat candidat="c-dionne" voix="166"/>
+              <resultat candidat="c-gakou" voix="88"/>
+              <resultat candidat="c-ndiaye-aly" voix="130"/>
+              <resultat candidat="c-diao" voix="132"/>
+              <resultat candidat="c-faye" voix="62793"/>
+              <resultat candidat="c-sall-thierno" voix="314"/>
+            </resultats>
+          </departement>
+        </departements>
+      </region>
+      <region id="r-sedhiou">
+        <nom>Sédhiou</nom>
+        <departements>
+          <departement id="d-bounkiling">
+            <nom>Bounkiling</nom>
+            <statistiques bureaux="185" inscrits="64210" votants="40115" nuls="332"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="344"/>
+              <resultat candidat="c-dieye" voix="272"/>
+              <resultat candidat="c-fall-dethie" voix="145"/>
+              <resultat candidat="c-ndiaye-daouda" voix="200"/>
+              <resultat candidat="c-sy" voix="32"/>
+              <resultat candidat="c-sall-khalifa" voix="305"/>
+              <resultat candidat="c-ngom" voix="144"/>
+              <resultat candidat="c-ba" voix="14665"/>
+              <resultat candidat="c-seck" voix="75"/>
+              <resultat candidat="c-dia" voix="94"/>
+              <resultat candidat="c-mboup" voix="121"/>
+              <resultat candidat="c-fall-papa" voix="93"/>
+              <resultat candidat="c-diallo" voix="172"/>
+              <resultat candidat="c-dionne" voix="58"/>
+              <resultat candidat="c-gakou" voix="61"/>
+              <resultat candidat="c-ndiaye-aly" voix="47"/>
+              <resultat candidat="c-diao" voix="120"/>
+              <resultat candidat="c-faye" voix="22359"/>
+              <resultat candidat="c-sall-thierno" voix="476"/>
+            </resultats>
+          </departement>
+          <departement id="d-goudomp">
+            <nom>Goudomp</nom>
+            <statistiques bureaux="201" inscrits="73097" votants="46683" nuls="1447"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="289"/>
+              <resultat candidat="c-dieye" voix="371"/>
+              <resultat candidat="c-fall-dethie" voix="246"/>
+              <resultat candidat="c-ndiaye-daouda" voix="202"/>
+              <resultat candidat="c-sy" voix="48"/>
+              <resultat candidat="c-sall-khalifa" voix="406"/>
+              <resultat candidat="c-ngom" voix="120"/>
+              <resultat candidat="c-ba" voix="13232"/>
+              <resultat candidat="c-seck" voix="110"/>
+              <resultat candidat="c-dia" voix="71"/>
+              <resultat candidat="c-mboup" voix="202"/>
+              <resultat candidat="c-fall-papa" voix="65"/>
+              <resultat candidat="c-diallo" voix="192"/>
+              <resultat candidat="c-dionne" voix="65"/>
+              <resultat candidat="c-gakou" voix="121"/>
+              <resultat candidat="c-ndiaye-aly" voix="44"/>
+              <resultat candidat="c-diao" voix="185"/>
+              <resultat candidat="c-faye" voix="28697"/>
+              <resultat candidat="c-sall-thierno" voix="570"/>
+            </resultats>
+          </departement>
+          <departement id="d-sedhiou">
+            <nom>Sédhiou</nom>
+            <statistiques bureaux="203" inscrits="72957" votants="45582" nuls="277"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="355"/>
+              <resultat candidat="c-dieye" voix="319"/>
+              <resultat candidat="c-fall-dethie" voix="195"/>
+              <resultat candidat="c-ndiaye-daouda" voix="211"/>
+              <resultat candidat="c-sy" voix="26"/>
+              <resultat candidat="c-sall-khalifa" voix="284"/>
+              <resultat candidat="c-ngom" voix="207"/>
+              <resultat candidat="c-ba" voix="12878"/>
+              <resultat candidat="c-seck" voix="237"/>
+              <resultat candidat="c-dia" voix="90"/>
+              <resultat candidat="c-mboup" voix="182"/>
+              <resultat candidat="c-fall-papa" voix="103"/>
+              <resultat candidat="c-diallo" voix="273"/>
+              <resultat candidat="c-dionne" voix="53"/>
+              <resultat candidat="c-gakou" voix="85"/>
+              <resultat candidat="c-ndiaye-aly" voix="40"/>
+              <resultat candidat="c-diao" voix="167"/>
+              <resultat candidat="c-faye" voix="28964"/>
+              <resultat candidat="c-sall-thierno" voix="636"/>
+            </resultats>
+          </departement>
+        </departements>
+      </region>
+      <region id="r-tambacounda">
+        <nom>Tambacounda</nom>
+        <departements>
+          <departement id="d-bakel">
+            <nom>Bakel</nom>
+            <statistiques bureaux="175" inscrits="66767" votants="35120" nuls="443"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="187"/>
+              <resultat candidat="c-dieye" voix="170"/>
+              <resultat candidat="c-fall-dethie" voix="78"/>
+              <resultat candidat="c-ndiaye-daouda" voix="127"/>
+              <resultat candidat="c-sy" voix="36"/>
+              <resultat candidat="c-sall-khalifa" voix="562"/>
+              <resultat candidat="c-ngom" voix="36"/>
+              <resultat candidat="c-ba" voix="21162"/>
+              <resultat candidat="c-seck" voix="69"/>
+              <resultat candidat="c-dia" voix="263"/>
+              <resultat candidat="c-mboup" voix="78"/>
+              <resultat candidat="c-fall-papa" voix="64"/>
+              <resultat candidat="c-diallo" voix="113"/>
+              <resultat candidat="c-dionne" voix="53"/>
+              <resultat candidat="c-gakou" voix="95"/>
+              <resultat candidat="c-ndiaye-aly" voix="127"/>
+              <resultat candidat="c-diao" voix="65"/>
+              <resultat candidat="c-faye" voix="11102"/>
+              <resultat candidat="c-sall-thierno" voix="290"/>
+            </resultats>
+          </departement>
+          <departement id="d-goudiry">
+            <nom>Goudiry</nom>
+            <statistiques bureaux="185" inscrits="48425" votants="27555" nuls="384"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="184"/>
+              <resultat candidat="c-dieye" voix="189"/>
+              <resultat candidat="c-fall-dethie" voix="88"/>
+              <resultat candidat="c-ndiaye-daouda" voix="100"/>
+              <resultat candidat="c-sy" voix="38"/>
+              <resultat candidat="c-sall-khalifa" voix="907"/>
+              <resultat candidat="c-ngom" voix="50"/>
+              <resultat candidat="c-ba" voix="18784"/>
+              <resultat candidat="c-seck" voix="64"/>
+              <resultat candidat="c-dia" voix="216"/>
+              <resultat candidat="c-mboup" voix="74"/>
+              <resultat candidat="c-fall-papa" voix="37"/>
+              <resultat candidat="c-diallo" voix="154"/>
+              <resultat candidat="c-dionne" voix="51"/>
+              <resultat candidat="c-gakou" voix="28"/>
+              <resultat candidat="c-ndiaye-aly" voix="60"/>
+              <resultat candidat="c-diao" voix="79"/>
+              <resultat candidat="c-faye" voix="5866"/>
+              <resultat candidat="c-sall-thierno" voix="202"/>
+            </resultats>
+          </departement>
+          <departement id="d-koumpentoum">
+            <nom>Koumpentoum</nom>
+            <statistiques bureaux="171" inscrits="52967" votants="36806" nuls="435"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="230"/>
+              <resultat candidat="c-dieye" voix="177"/>
+              <resultat candidat="c-fall-dethie" voix="126"/>
+              <resultat candidat="c-ndiaye-daouda" voix="161"/>
+              <resultat candidat="c-sy" voix="26"/>
+              <resultat candidat="c-sall-khalifa" voix="653"/>
+              <resultat candidat="c-ngom" voix="74"/>
+              <resultat candidat="c-ba" voix="19870"/>
+              <resultat candidat="c-seck" voix="68"/>
+              <resultat candidat="c-dia" voix="158"/>
+              <resultat candidat="c-mboup" voix="113"/>
+              <resultat candidat="c-fall-papa" voix="70"/>
+              <resultat candidat="c-diallo" voix="134"/>
+              <resultat candidat="c-dionne" voix="49"/>
+              <resultat candidat="c-gakou" voix="41"/>
+              <resultat candidat="c-ndiaye-aly" voix="2542"/>
+              <resultat candidat="c-diao" voix="63"/>
+              <resultat candidat="c-faye" voix="11486"/>
+              <resultat candidat="c-sall-thierno" voix="330"/>
+            </resultats>
+          </departement>
+          <departement id="d-tambacounda">
+            <nom>Tambacounda</nom>
+            <statistiques bureaux="358" inscrits="118990" votants="68215" nuls="817"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="565"/>
+              <resultat candidat="c-dieye" voix="417"/>
+              <resultat candidat="c-fall-dethie" voix="259"/>
+              <resultat candidat="c-ndiaye-daouda" voix="349"/>
+              <resultat candidat="c-sy" voix="82"/>
+              <resultat candidat="c-sall-khalifa" voix="844"/>
+              <resultat candidat="c-ngom" voix="122"/>
+              <resultat candidat="c-ba" voix="33998"/>
+              <resultat candidat="c-seck" voix="224"/>
+              <resultat candidat="c-dia" voix="542"/>
+              <resultat candidat="c-mboup" voix="255"/>
+              <resultat candidat="c-fall-papa" voix="139"/>
+              <resultat candidat="c-diallo" voix="335"/>
+              <resultat candidat="c-dionne" voix="164"/>
+              <resultat candidat="c-gakou" voix="103"/>
+              <resultat candidat="c-ndiaye-aly" voix="143"/>
+              <resultat candidat="c-diao" voix="207"/>
+              <resultat candidat="c-faye" voix="27680"/>
+              <resultat candidat="c-sall-thierno" voix="970"/>
+            </resultats>
+          </departement>
+        </departements>
+      </region>
+      <region id="r-thies">
+        <nom>Thiès</nom>
+        <departements>
+          <departement id="d-mbour">
+            <nom>Mbour</nom>
+            <statistiques bureaux="729" inscrits="351023" votants="227572" nuls="1388"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="978"/>
+              <resultat candidat="c-dieye" voix="725"/>
+              <resultat candidat="c-fall-dethie" voix="881"/>
+              <resultat candidat="c-ndiaye-daouda" voix="639"/>
+              <resultat candidat="c-sy" voix="131"/>
+              <resultat candidat="c-sall-khalifa" voix="2828"/>
+              <resultat candidat="c-ngom" voix="1314"/>
+              <resultat candidat="c-ba" voix="63622"/>
+              <resultat candidat="c-seck" voix="1538"/>
+              <resultat candidat="c-dia" voix="9034"/>
+              <resultat candidat="c-mboup" voix="547"/>
+              <resultat candidat="c-fall-papa" voix="1918"/>
+              <resultat candidat="c-diallo" voix="315"/>
+              <resultat candidat="c-dionne" voix="344"/>
+              <resultat candidat="c-gakou" voix="236"/>
+              <resultat candidat="c-ndiaye-aly" voix="328"/>
+              <resultat candidat="c-diao" voix="310"/>
+              <resultat candidat="c-faye" voix="139582"/>
+              <resultat candidat="c-sall-thierno" voix="914"/>
+            </resultats>
+          </departement>
+          <departement id="d-thies">
+            <nom>Thiès</nom>
+            <statistiques bureaux="819" inscrits="395942" votants="255771" nuls="1485"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="1166"/>
+              <resultat candidat="c-dieye" voix="653"/>
+              <resultat candidat="c-fall-dethie" voix="884"/>
+              <resultat candidat="c-ndiaye-daouda" voix="814"/>
+              <resultat candidat="c-sy" voix="200"/>
+              <resultat candidat="c-sall-khalifa" voix="2440"/>
+              <resultat candidat="c-ngom" voix="882"/>
+              <resultat candidat="c-ba" voix="58195"/>
+              <resultat candidat="c-seck" voix="17527"/>
+              <resultat candidat="c-dia" voix="12020"/>
+              <resultat candidat="c-mboup" voix="759"/>
+              <resultat candidat="c-fall-papa" voix="1464"/>
+              <resultat candidat="c-diallo" voix="386"/>
+              <resultat candidat="c-dionne" voix="486"/>
+              <resultat candidat="c-gakou" voix="387"/>
+              <resultat candidat="c-ndiaye-aly" voix="512"/>
+              <resultat candidat="c-diao" voix="376"/>
+              <resultat candidat="c-faye" voix="152047"/>
+              <resultat candidat="c-sall-thierno" voix="3088"/>
+            </resultats>
+          </departement>
+          <departement id="d-tivaouane">
+            <nom>Tivaouane</nom>
+            <statistiques bureaux="595" inscrits="256345" votants="173184" nuls="1167"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="902"/>
+              <resultat candidat="c-dieye" voix="668"/>
+              <resultat candidat="c-fall-dethie" voix="656"/>
+              <resultat candidat="c-ndiaye-daouda" voix="765"/>
+              <resultat candidat="c-sy" voix="145"/>
+              <resultat candidat="c-sall-khalifa" voix="1531"/>
+              <resultat candidat="c-ngom" voix="426"/>
+              <resultat candidat="c-ba" voix="47829"/>
+              <resultat candidat="c-seck" voix="1822"/>
+              <resultat candidat="c-dia" voix="14745"/>
+              <resultat candidat="c-mboup" voix="616"/>
+              <resultat candidat="c-fall-papa" voix="810"/>
+              <resultat candidat="c-diallo" voix="314"/>
+              <resultat candidat="c-dionne" voix="415"/>
+              <resultat candidat="c-gakou" voix="282"/>
+              <resultat candidat="c-ndiaye-aly" voix="256"/>
+              <resultat candidat="c-diao" voix="254"/>
+              <resultat candidat="c-faye" voix="98403"/>
+              <resultat candidat="c-sall-thierno" voix="1178"/>
+            </resultats>
+          </departement>
+        </departements>
+      </region>
+      <region id="r-ziguinchor">
+        <nom>Ziguinchor</nom>
+        <departements>
+          <departement id="d-bignona">
+            <nom>Bignona</nom>
+            <statistiques bureaux="340" inscrits="140315" votants="85212" nuls="383"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="311"/>
+              <resultat candidat="c-dieye" voix="292"/>
+              <resultat candidat="c-fall-dethie" voix="171"/>
+              <resultat candidat="c-ndiaye-daouda" voix="216"/>
+              <resultat candidat="c-sy" voix="24"/>
+              <resultat candidat="c-sall-khalifa" voix="442"/>
+              <resultat candidat="c-ngom" voix="145"/>
+              <resultat candidat="c-ba" voix="12935"/>
+              <resultat candidat="c-seck" voix="344"/>
+              <resultat candidat="c-dia" voix="135"/>
+              <resultat candidat="c-mboup" voix="154"/>
+              <resultat candidat="c-fall-papa" voix="63"/>
+              <resultat candidat="c-diallo" voix="119"/>
+              <resultat candidat="c-dionne" voix="43"/>
+              <resultat candidat="c-gakou" voix="68"/>
+              <resultat candidat="c-ndiaye-aly" voix="51"/>
+              <resultat candidat="c-diao" voix="88"/>
+              <resultat candidat="c-faye" voix="68929"/>
+              <resultat candidat="c-sall-thierno" voix="299"/>
+            </resultats>
+          </departement>
+          <departement id="d-oussouye">
+            <nom>Oussouye</nom>
+            <statistiques bureaux="79" inscrits="33287" votants="19980" nuls="89"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="75"/>
+              <resultat candidat="c-dieye" voix="66"/>
+              <resultat candidat="c-fall-dethie" voix="34"/>
+              <resultat candidat="c-ndiaye-daouda" voix="58"/>
+              <resultat candidat="c-sy" voix="8"/>
+              <resultat candidat="c-sall-khalifa" voix="89"/>
+              <resultat candidat="c-ngom" voix="89"/>
+              <resultat candidat="c-ba" voix="3191"/>
+              <resultat candidat="c-seck" voix="35"/>
+              <resultat candidat="c-dia" voix="127"/>
+              <resultat candidat="c-mboup" voix="25"/>
+              <resultat candidat="c-fall-papa" voix="12"/>
+              <resultat candidat="c-diallo" voix="15"/>
+              <resultat candidat="c-dionne" voix="91"/>
+              <resultat candidat="c-gakou" voix="57"/>
+              <resultat candidat="c-ndiaye-aly" voix="10"/>
+              <resultat candidat="c-diao" voix="30"/>
+              <resultat candidat="c-faye" voix="15824"/>
+              <resultat candidat="c-sall-thierno" voix="55"/>
+            </resultats>
+          </departement>
+          <departement id="d-ziguinchor">
+            <nom>Ziguinchor</nom>
+            <statistiques bureaux="278" inscrits="134657" votants="76813" nuls="490"/>
+            <resultats>
+              <resultat candidat="c-camara" voix="274"/>
+              <resultat candidat="c-dieye" voix="297"/>
+              <resultat candidat="c-fall-dethie" voix="135"/>
+              <resultat candidat="c-ndiaye-daouda" voix="242"/>
+              <resultat candidat="c-sy" voix="31"/>
+              <resultat candidat="c-sall-khalifa" voix="325"/>
+              <resultat candidat="c-ngom" voix="161"/>
+              <resultat candidat="c-ba" voix="16229"/>
+              <resultat candidat="c-seck" voix="206"/>
+              <resultat candidat="c-dia" voix="296"/>
+              <resultat candidat="c-mboup" voix="211"/>
+              <resultat candidat="c-fall-papa" voix="129"/>
+              <resultat candidat="c-diallo" voix="124"/>
+              <resultat candidat="c-dionne" voix="80"/>
+              <resultat candidat="c-gakou" voix="51"/>
+              <resultat candidat="c-ndiaye-aly" voix="55"/>
+              <resultat candidat="c-diao" voix="239"/>
+              <resultat candidat="c-faye" voix="57003"/>
+              <resultat candidat="c-sall-thierno" voix="235"/>
+            </resultats>
+          </departement>
+        </departements>
+      </region>
+    </regions>
+
+    <diaspora>
+      <zone id="z-afrique-australe">
+        <nom>Afrique Australe</nom>
+        <statistiques bureaux="13" inscrits="3379" votants="1667" nuls="6"/>
+        <resultats>
+          <resultat candidat="c-camara" voix="2"/>
+          <resultat candidat="c-dieye" voix="2"/>
+          <resultat candidat="c-fall-dethie" voix="1"/>
+          <resultat candidat="c-ndiaye-daouda" voix="2"/>
+          <resultat candidat="c-sy" voix="0"/>
+          <resultat candidat="c-sall-khalifa" voix="7"/>
+          <resultat candidat="c-ngom" voix="0"/>
+          <resultat candidat="c-ba" voix="575"/>
+          <resultat candidat="c-seck" voix="17"/>
+          <resultat candidat="c-dia" voix="64"/>
+          <resultat candidat="c-mboup" voix="3"/>
+          <resultat candidat="c-fall-papa" voix="8"/>
+          <resultat candidat="c-diallo" voix="0"/>
+          <resultat candidat="c-dionne" voix="0"/>
+          <resultat candidat="c-gakou" voix="0"/>
+          <resultat candidat="c-ndiaye-aly" voix="1"/>
+          <resultat candidat="c-diao" voix="0"/>
+          <resultat candidat="c-faye" voix="977"/>
+          <resultat candidat="c-sall-thierno" voix="2"/>
+        </resultats>
+      </zone>
+      <zone id="z-afrique-de-l-ouest">
+        <nom>Afrique de l'Ouest</nom>
+        <statistiques bureaux="176" inscrits="58722" votants="23826" nuls="183"/>
+        <resultats>
+          <resultat candidat="c-camara" voix="89"/>
+          <resultat candidat="c-dieye" voix="44"/>
+          <resultat candidat="c-fall-dethie" voix="35"/>
+          <resultat candidat="c-ndiaye-daouda" voix="45"/>
+          <resultat candidat="c-sy" voix="14"/>
+          <resultat candidat="c-sall-khalifa" voix="179"/>
+          <resultat candidat="c-ngom" voix="42"/>
+          <resultat candidat="c-ba" voix="10736"/>
+          <resultat candidat="c-seck" voix="217"/>
+          <resultat candidat="c-dia" voix="363"/>
+          <resultat candidat="c-mboup" voix="78"/>
+          <resultat candidat="c-fall-papa" voix="174"/>
+          <resultat candidat="c-diallo" voix="63"/>
+          <resultat candidat="c-dionne" voix="97"/>
+          <resultat candidat="c-gakou" voix="25"/>
+          <resultat candidat="c-ndiaye-aly" voix="111"/>
+          <resultat candidat="c-diao" voix="51"/>
+          <resultat candidat="c-faye" voix="11209"/>
+          <resultat candidat="c-sall-thierno" voix="71"/>
+        </resultats>
+      </zone>
+      <zone id="z-afrique-du-centre">
+        <nom>Afrique du Centre</nom>
+        <statistiques bureaux="75" inscrits="30909" votants="13309" nuls="39"/>
+        <resultats>
+          <resultat candidat="c-camara" voix="15"/>
+          <resultat candidat="c-dieye" voix="8"/>
+          <resultat candidat="c-fall-dethie" voix="13"/>
+          <resultat candidat="c-ndiaye-daouda" voix="4"/>
+          <resultat candidat="c-sy" voix="6"/>
+          <resultat candidat="c-sall-khalifa" voix="58"/>
+          <resultat candidat="c-ngom" voix="14"/>
+          <resultat candidat="c-ba" voix="9029"/>
+          <resultat candidat="c-seck" voix="77"/>
+          <resultat candidat="c-dia" voix="106"/>
+          <resultat candidat="c-mboup" voix="18"/>
+          <resultat candidat="c-fall-papa" voix="23"/>
+          <resultat candidat="c-diallo" voix="8"/>
+          <resultat candidat="c-dionne" voix="7"/>
+          <resultat candidat="c-gakou" voix="3"/>
+          <resultat candidat="c-ndiaye-aly" voix="10"/>
+          <resultat candidat="c-diao" voix="16"/>
+          <resultat candidat="c-faye" voix="3829"/>
+          <resultat candidat="c-sall-thierno" voix="26"/>
+        </resultats>
+      </zone>
+      <zone id="z-afrique-du-nord">
+        <nom>Afrique du Nord</nom>
+        <statistiques bureaux="76" inscrits="39061" votants="12821" nuls="71"/>
+        <resultats>
+          <resultat candidat="c-camara" voix="39"/>
+          <resultat candidat="c-dieye" voix="9"/>
+          <resultat candidat="c-fall-dethie" voix="22"/>
+          <resultat candidat="c-ndiaye-daouda" voix="19"/>
+          <resultat candidat="c-sy" voix="2"/>
+          <resultat candidat="c-sall-khalifa" voix="97"/>
+          <resultat candidat="c-ngom" voix="28"/>
+          <resultat candidat="c-ba" voix="3370"/>
+          <resultat candidat="c-seck" voix="108"/>
+          <resultat candidat="c-dia" voix="409"/>
+          <resultat candidat="c-mboup" voix="31"/>
+          <resultat candidat="c-fall-papa" voix="78"/>
+          <resultat candidat="c-diallo" voix="8"/>
+          <resultat candidat="c-dionne" voix="14"/>
+          <resultat candidat="c-gakou" voix="9"/>
+          <resultat candidat="c-ndiaye-aly" voix="10"/>
+          <resultat candidat="c-diao" voix="7"/>
+          <resultat candidat="c-faye" voix="8461"/>
+          <resultat candidat="c-sall-thierno" voix="29"/>
+        </resultats>
+      </zone>
+      <zone id="z-amerique-oceanie">
+        <nom>Amerique Océanie</nom>
+        <statistiques bureaux="62" inscrits="23054" votants="11360" nuls="65"/>
+        <resultats>
+          <resultat candidat="c-camara" voix="37"/>
+          <resultat candidat="c-dieye" voix="1"/>
+          <resultat candidat="c-fall-dethie" voix="13"/>
+          <resultat candidat="c-ndiaye-daouda" voix="9"/>
+          <resultat candidat="c-sy" voix="1"/>
+          <resultat candidat="c-sall-khalifa" voix="128"/>
+          <resultat candidat="c-ngom" voix="26"/>
+          <resultat candidat="c-ba" voix="1537"/>
+          <resultat candidat="c-seck" voix="79"/>
+          <resultat candidat="c-dia" voix="119"/>
+          <resultat candidat="c-mboup" voix="25"/>
+          <resultat candidat="c-fall-papa" voix="31"/>
+          <resultat candidat="c-diallo" voix="12"/>
+          <resultat candidat="c-dionne" voix="5"/>
+          <resultat candidat="c-gakou" voix="9"/>
+          <resultat candidat="c-ndiaye-aly" voix="19"/>
+          <resultat candidat="c-diao" voix="6"/>
+          <resultat candidat="c-faye" voix="9195"/>
+          <resultat candidat="c-sall-thierno" voix="43"/>
+        </resultats>
+      </zone>
+      <zone id="z-asie-et-moyen-orient">
+        <nom>Asie et Moyen Orient</nom>
+        <statistiques bureaux="10" inscrits="3615" votants="1375" nuls="10"/>
+        <resultats>
+          <resultat candidat="c-camara" voix="3"/>
+          <resultat candidat="c-dieye" voix="0"/>
+          <resultat candidat="c-fall-dethie" voix="3"/>
+          <resultat candidat="c-ndiaye-daouda" voix="2"/>
+          <resultat candidat="c-sy" voix="1"/>
+          <resultat candidat="c-sall-khalifa" voix="18"/>
+          <resultat candidat="c-ngom" voix="8"/>
+          <resultat candidat="c-ba" voix="320"/>
+          <resultat candidat="c-seck" voix="24"/>
+          <resultat candidat="c-dia" voix="30"/>
+          <resultat candidat="c-mboup" voix="2"/>
+          <resultat candidat="c-fall-papa" voix="6"/>
+          <resultat candidat="c-diallo" voix="0"/>
+          <resultat candidat="c-dionne" voix="0"/>
+          <resultat candidat="c-gakou" voix="1"/>
+          <resultat candidat="c-ndiaye-aly" voix="0"/>
+          <resultat candidat="c-diao" voix="0"/>
+          <resultat candidat="c-faye" voix="944"/>
+          <resultat candidat="c-sall-thierno" voix="3"/>
+        </resultats>
+      </zone>
+      <zone id="z-europe-de-l-ouest-centre-nord">
+        <nom>Europe de l'Ouest Centre Nord</nom>
+        <statistiques bureaux="166" inscrits="84876" votants="42713" nuls="188"/>
+        <resultats>
+          <resultat candidat="c-camara" voix="77"/>
+          <resultat candidat="c-dieye" voix="15"/>
+          <resultat candidat="c-fall-dethie" voix="69"/>
+          <resultat candidat="c-ndiaye-daouda" voix="32"/>
+          <resultat candidat="c-sy" voix="5"/>
+          <resultat candidat="c-sall-khalifa" voix="556"/>
+          <resultat candidat="c-ngom" voix="230"/>
+          <resultat candidat="c-ba" voix="11500"/>
+          <resultat candidat="c-seck" voix="239"/>
+          <resultat candidat="c-dia" voix="475"/>
+          <resultat candidat="c-mboup" voix="40"/>
+          <resultat candidat="c-fall-papa" voix="83"/>
+          <resultat candidat="c-diallo" voix="22"/>
+          <resultat candidat="c-dionne" voix="35"/>
+          <resultat candidat="c-gakou" voix="17"/>
+          <resultat candidat="c-ndiaye-aly" voix="32"/>
+          <resultat candidat="c-diao" voix="65"/>
+          <resultat candidat="c-faye" voix="28915"/>
+          <resultat candidat="c-sall-thierno" voix="118"/>
+        </resultats>
+      </zone>
+      <zone id="z-europe-du-sud">
+        <nom>Europe du Sud</nom>
+        <statistiques bureaux="229" inscrits="94424" votants="49282" nuls="182"/>
+        <resultats>
+          <resultat candidat="c-camara" voix="46"/>
+          <resultat candidat="c-dieye" voix="12"/>
+          <resultat candidat="c-fall-dethie" voix="52"/>
+          <resultat candidat="c-ndiaye-daouda" voix="20"/>
+          <resultat candidat="c-sy" voix="14"/>
+          <resultat candidat="c-sall-khalifa" voix="339"/>
+          <resultat candidat="c-ngom" voix="56"/>
+          <resultat candidat="c-ba" voix="6481"/>
+          <resultat candidat="c-seck" voix="284"/>
+          <resultat candidat="c-dia" voix="1569"/>
+          <resultat candidat="c-mboup" voix="126"/>
+          <resultat candidat="c-fall-papa" voix="214"/>
+          <resultat candidat="c-diallo" voix="18"/>
+          <resultat candidat="c-dionne" voix="33"/>
+          <resultat candidat="c-gakou" voix="27"/>
+          <resultat candidat="c-ndiaye-aly" voix="109"/>
+          <resultat candidat="c-diao" voix="70"/>
+          <resultat candidat="c-faye" voix="39583"/>
+          <resultat candidat="c-sall-thierno" voix="47"/>
+        </resultats>
+      </zone>
+    </diaspora>
+
+  </election>
+</elections>

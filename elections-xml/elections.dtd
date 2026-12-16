@@ -1,0 +1,52 @@
+<!-- DTD : Présidentielle 2024 du Sénégal -->
+<!ELEMENT elections (election)>
+
+<!ELEMENT election (candidats, national, regions, diaspora)>
+<!ATTLIST election
+    id     ID                    #REQUIRED
+    type   (presidentielle)      "presidentielle"
+    tour   CDATA                 #REQUIRED
+    date   CDATA                 #REQUIRED>
+
+<!-- Candidats -->
+<!ELEMENT candidats (candidat+)>
+<!ELEMENT candidat (nom, prenom, parti, photo, naissance?, profession?, biographie?)>
+<!ATTLIST candidat id ID #REQUIRED>
+<!ELEMENT nom (#PCDATA)>
+<!ELEMENT prenom (#PCDATA)>
+<!ELEMENT parti (#PCDATA)>
+<!ATTLIST parti sigle CDATA #REQUIRED>
+<!ELEMENT photo EMPTY>
+<!ATTLIST photo href CDATA #REQUIRED>
+<!ELEMENT naissance (#PCDATA)>
+<!ELEMENT profession (#PCDATA)>
+<!ELEMENT biographie (#PCDATA)>
+
+<!-- Résultats nationaux (complets) -->
+<!ELEMENT national (statistiques, resultats)>
+
+<!-- Régions et départements (résultats facultatifs tant que non renseignés) -->
+<!ELEMENT regions (region+)>
+<!ELEMENT region (nom, departements)>
+<!ATTLIST region id ID #REQUIRED>
+<!ELEMENT departements (departement+)>
+<!ELEMENT departement (nom, statistiques?, resultats?)>
+<!ATTLIST departement id ID #REQUIRED>
+
+<!-- Diaspora (hors régions) : 8 zones géographiques de vote à l'étranger -->
+<!ELEMENT diaspora (zone+)>
+<!ELEMENT zone (nom, statistiques?, resultats?)>
+<!ATTLIST zone id ID #REQUIRED>
+
+<!-- Éléments communs : votants et nuls facultatifs (inscrits seul = partiel) -->
+<!ELEMENT statistiques EMPTY>
+<!ATTLIST statistiques
+    bureaux  CDATA #IMPLIED
+    inscrits CDATA #REQUIRED
+    votants  CDATA #IMPLIED
+    nuls     CDATA #IMPLIED>
+<!ELEMENT resultats (resultat+)>
+<!ELEMENT resultat EMPTY>
+<!ATTLIST resultat
+    candidat IDREF #REQUIRED
+    voix     CDATA #REQUIRED>

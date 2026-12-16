@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE presidents SYSTEM "presidents.dtd">
+<!--
+  Présidents de la République du Sénégal depuis l'indépendance (1960).
+  Sources : listes officielles et encyclopédiques des présidents du Sénégal
+  (Wikipédia, vie-publique.sn) et article « Sénégal : de Léopold Senghor à Bassirou Diomaye ».
+  Absence d'attribut "fin" sur <mandat> = président en exercice.
+-->
+<presidents>
+  <president id="p-senghor" rang="1">
+    <nom>Senghor</nom>
+    <prenom>Léopold Sédar</prenom>
+    <parti sigle="UPS-PS">Union progressiste sénégalaise, devenue Parti socialiste</parti>
+    <naissance>1906-10-09</naissance>
+    <mandat debut="1960-09-06" fin="1980-12-31"/>
+    <photo href="img/president-senghor.jpg"/>
+  </president>
+  <president id="p-diouf" rang="2">
+    <nom>Diouf</nom>
+    <prenom>Abdou</prenom>
+    <parti sigle="PS">Parti socialiste</parti>
+    <naissance>1935-09-07</naissance>
+    <mandat debut="1981-01-01" fin="2000-04-01"/>
+    <photo href="img/president-diouf.jpg"/>
+  </president>
+  <president id="p-wade" rang="3">
+    <nom>Wade</nom>
+    <prenom>Abdoulaye</prenom>
+    <parti sigle="PDS">Parti démocratique sénégalais</parti>
+    <naissance>1926-05-29</naissance>
+    <mandat debut="2000-04-01" fin="2012-04-02"/>
+    <photo href="img/president-wade.jpg"/>
+  </president>
+  <president id="p-sall" rang="4">
+    <nom>Sall</nom>
+    <prenom>Macky</prenom>
+    <parti sigle="APR">Alliance pour la République</parti>
+    <naissance>1961-12-11</naissance>
+    <mandat debut="2012-04-02" fin="2024-04-02"/>
+    <photo href="img/president-sall.jpg"/>
+  </president>
+  <president id="p-faye" rang="5">
+    <nom>Faye</nom>
+    <prenom>Bassirou Diomaye</prenom>
+    <parti sigle="PASTEF">Patriotes africains du Sénégal pour le travail, l'éthique et la fraternité</parti>
+    <naissance>1980-03-25</naissance>
+    <mandat debut="2024-04-02"/>
+    <photo href="img/faye.jpg"/>
+  </president>
+</presidents>

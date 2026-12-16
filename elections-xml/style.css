@@ -1,0 +1,42 @@
+/* Feuille de style commune aux deux pages — couleurs du drapeau du Sénégal */
+:root{--bg:#f6f7f9;--card:#fff;--txt:#1c2330;--mut:#667085;--bd:#e2e6ec;
+  --vert:#00853F;--jaune:#FDEF42;--rouge:#E31B23;--faye:var(--vert);--ba:var(--rouge);--autre:#EBD500}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+[hidden]{display:none!important}
+
+/* En-tête : vert, puis liseré jaune et rouge */
+header{background:var(--vert);color:#fff;padding:22px 5vw;border-bottom:8px solid var(--jaune);box-shadow:0 8px 0 var(--rouge);margin-bottom:8px}
+header h1{margin:0 0 4px;font-size:1.5rem}
+header p{margin:0;opacity:.88}
+nav{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-weight:600;padding:6px 16px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35)}
+nav a:hover{background:rgba(255,255,255,.3)}
+nav a.actif{background:var(--jaune);color:#14301f;border-color:var(--jaune)}
+
+main{padding:20px 5vw;max-width:1250px;margin:auto}
+section{margin-bottom:34px}
+h2{font-size:1.2rem;margin:0 0 12px;border-left:6px solid var(--jaune);padding-left:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px}
+
+/* Pied de page : trois bandes vert / jaune / rouge */
+footer{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:.85rem;margin-top:10px}
+footer>div{padding:22px 4vw}
+footer .v{background:var(--vert);color:#fff}
+footer .j{background:var(--jaune);color:#14301f;text-align:center}
+footer .r{background:var(--rouge);color:#fff}
+footer a{color:inherit;font-weight:600}
+footer code{background:rgba(255,255,255,.2);padding:0 4px;border-radius:4px}
+.etoile{font-size:2.6rem;color:var(--vert);line-height:1}
+@media(max-width:850px){footer{grid-template-columns:1fr}}
+
+/* Composants communs : onglets, éditeur de code, boutons d'action */
+.onglets{display:inline-flex;border:1px solid var(--bd);border-radius:99px;overflow:hidden;margin-bottom:10px}
+.onglets button{border:0;border-radius:0;background:#fff;padding:7px 16px;font:inherit;cursor:pointer}
+.onglets button.on{background:var(--vert);color:#fff}
+.editeur{background:#0f1f17;border-radius:10px;overflow:hidden}
+.editeur .bar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#0a150f;color:#9db4a6;font:12px ui-monospace,Consolas,monospace}
+.editeur .bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.editeur .bar span{margin-left:8px}
+.editeur textarea{display:block;width:100%;min-height:150px;background:transparent;color:#e8f5ec;border:0;padding:12px;font:13.5px/1.55 ui-monospace,Consolas,monospace;caret-color:var(--jaune);resize:vertical;outline:none}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}

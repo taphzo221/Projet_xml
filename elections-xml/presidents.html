@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les présidents du Sénégal depuis l'indépendance</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Styles propres à cette page */
+.kpi{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:16px}
+.kpi div{font-size:.8rem;color:var(--mut)}.kpi b{display:block;font-size:1.3rem;color:var(--txt)}
+.frise{display:flex;height:54px;border-radius:10px;overflow:hidden;border:1px solid var(--bd)}
+.frise div{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:.78rem;font-weight:600;line-height:1.2;overflow:hidden;min-width:0;padding:0 4px;text-align:center}
+.frise small{font-weight:400;opacity:.9}
+.axe{display:flex;justify-content:space-between;font-size:.78rem;color:var(--mut);margin-top:4px}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.pres{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.pres img,.pres .ini{width:100%;height:200px;object-fit:cover;object-position:50% 18%;background:#dde3ea;display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:700;color:#475467}
+.pres .corps{padding:14px;border-top:5px solid var(--vert);flex:1}
+.pres:nth-child(3n+2) .corps{border-top-color:var(--jaune)}
+.pres:nth-child(3n) .corps{border-top-color:var(--rouge)}
+.rang{color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.pres h3{margin:2px 0 2px;font-size:1.1rem}
+.pres p{margin:2px 0;font-size:.88rem;color:var(--mut)}
+.duree{font-size:1.15rem;font-weight:700;color:var(--txt);margin-top:8px}
+.badge{display:inline-block;background:var(--vert);color:#fff;border-radius:99px;padding:1px 10px;font-size:.75rem;margin-top:8px}
+@media(max-width:850px){.frise div small{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Les présidents du Sénégal</h1>
+  <p>De l'indépendance (1960) à aujourd'hui — données stockées dans <code>presidents.xml</code>.</p>
+  <nav><a href="index.html">Présidentielle 2024</a><a href="presidents.html" class="actif">Présidents depuis 1960</a><a href="xslt.html">Transformation XSLT</a></nav>
+</header>
+<main>
+  <section>
+    <h2>Vue d'ensemble</h2>
+    <div class="card">
+      <div class="kpi" id="kpi">Chargement…</div>
+      <div class="frise" id="frise"></div>
+      <div class="axe"><span>1960</span><span id="aujourdhui"></span></div>
+    </div>
+  </section>
+  <section>
+    <h2>Les cinq présidents, dans l'ordre de leur passage</h2>
+    <div class="liste" id="liste"></div>
+  </section>
+</main>
+<footer>
+  <div class="v"><b>Sources</b><br>Listes des présidents du Sénégal (Wikipédia, vie-publique.sn) ; dates de naissance : presse sénégalaise.</div>
+  <div class="j"><div class="etoile">★</div><b>République du Sénégal</b><br>Un Peuple, Un But, Une Foi</div>
+  <div class="r"><b>Usage</b><br>Ouvrir le site via un serveur local, par exemple.</div>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const JOUR = 864e5;
+const date = iso => new Date(iso + 'T00:00:00');
+const long = d => d.toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}).replace(/^1 /, '1er ');
+const nodes = (xml, p) => { const r = xml.evaluate(p, xml, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE, null);
+  return Array.from({length: r.snapshotLength}, (_, i) => r.snapshotItem(i)); };
+
+// Durée complète en années et mois pleins
+function duree(d, f) {
+  let m = (f.getFullYear() - d.getFullYear()) * 12 + f.getMonth() - d.getMonth();
+  if (f.getDate() < d.getDate()) m--;
+  return {a: Math.floor(m / 12), m: m % 12, jours: Math.round((f - d) / JOUR)};
+}
+const texte = ({a, m}) => [a ? `${a} an${a > 1 ? 's' : ''}` : '', m ? `${m} mois` : ''].filter(Boolean).join(' et ') || 'moins d\'un mois';
+
+async function init() {
+  let xml;
+  try {
+    const t = await (await fetch('presidents.xml')).text();
+    xml = new DOMParser().parseFromString(t, 'application/xml');
+    if (xml.querySelector('parsererror')) throw 0;
+  } catch (e) {
+    $('#kpi').innerHTML = '<b>Impossible de charger presidents.xml.</b>';
+    return;
+  }
+  const maintenant = new Date();
+  const P = nodes(xml, '//president').map(p => {
+    const m = p.querySelector('mandat'), d = date(m.getAttribute('debut'));
+    const enCours = !m.getAttribute('fin'), f = enCours ? maintenant : date(m.getAttribute('fin'));
+    return {rang: +p.getAttribute('rang'), nom: p.querySelector('nom').textContent, prenom: p.querySelector('prenom').textContent,
+      sigle: p.querySelector('parti').getAttribute('sigle'), parti: p.querySelector('parti').textContent,
+      naissance: date(p.querySelector('naissance').textContent), photo: p.querySelector('photo').getAttribute('href'),
+      d, f, enCours, dur: duree(d, f)};
+  });
+  const total = P.reduce((s, p) => s + p.dur.jours, 0);
+  const plusLong = [...P].sort((a, b) => b.dur.jours - a.dur.jours)[0];
+
+  $('#kpi').innerHTML = `<div>Présidents depuis 1960<b>${P.length}</b></div>
+    <div>Mandat le plus long<b>${plusLong.prenom} ${plusLong.nom} · ${texte(plusLong.dur)}</b></div>
+    <div>Président en exercice<b>${P.filter(p => p.enCours).map(p => `${p.prenom} ${p.nom}`).join('')}</b></div>`;
+
+  const COUL = [['#00853F', '#fff'], ['#FDEF42', '#14301f'], ['#E31B23', '#fff']];
+  $('#frise').innerHTML = P.map((p, i) => `<div style="flex:${p.dur.jours / total * 1000};background:${COUL[i % 3][0]};color:${COUL[i % 3][1]}"
+    title="${p.prenom} ${p.nom} : ${texte(p.dur)}">${p.nom}<small>${p.d.getFullYear()}–${p.enCours ? 'auj.' : p.f.getFullYear()}</small></div>`).join('');
+  $('#aujourdhui').textContent = maintenant.getFullYear();
+
+  $('#liste').innerHTML = P.map(p => `<div class="card pres">
+    <img src="${p.photo}" alt="${p.prenom} ${p.nom}" onerror="this.outerHTML='<div class=ini>${p.prenom[0]}${p.nom[0]}</div>'">
+    <div class="corps"><div class="rang">${p.rang}${p.rang === 1 ? 'er' : 'e'} président</div>
+      <h3>${p.prenom} ${p.nom}</h3><p>${p.sigle} · né le ${long(p.naissance)}</p>
+      <p>${long(p.d)} → ${p.enCours ? 'aujourd\'hui' : long(p.f)}</p>
+      <div class="duree">${texte(p.dur)}</div>${p.enCours ? '<span class="badge">En fonction</span>' : ''}</div></div>`).join('');
+}
+init();
+</script>
+</body>
+</html>

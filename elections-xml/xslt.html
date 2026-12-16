@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformation XSLT — le XML en action</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Styles propres à cette page */
+.grille2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:850px){.grille2{grid-template-columns:1fr}}
+.pan h3{margin:0 0 8px;font-size:1rem}
+.pan h3 small{color:var(--mut);font-weight:400}
+.choix{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.choix span{color:var(--mut);font-size:.85rem}
+button,select{font:inherit;padding:6px 14px;border:1px solid var(--bd);border-radius:8px;background:#fff;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pri{background:var(--vert);color:#fff;border-color:var(--vert)}
+button.sheet.on{background:var(--jaune);border-color:var(--jaune);font-weight:600}
+.editeur textarea{min-height:300px;font-size:12.5px;white-space:pre}
+.editeur .bar button{margin-left:auto;padding:1px 10px;font-size:.75rem;background:transparent;color:#cfe3d6;border-color:#3b5a48}
+#code{display:block;margin:0;padding:12px;min-height:300px;max-height:460px;overflow:auto;color:#e8f5ec;font:12.5px/1.55 ui-monospace,Consolas,monospace;white-space:pre;tab-size:4}
+#apercu{border:1px solid var(--bd);border-radius:10px;padding:14px;min-height:340px;max-height:480px;overflow:auto;background:#fff}
+.xt{width:100%;border-collapse:collapse;font-size:.9rem}
+.xt th,.xt td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd);vertical-align:top}
+.xt th{background:#f1f5f2}
+.bloc{border-left:4px solid var(--vert);padding:2px 0 2px 12px;margin:10px 0}
+.bloc h3,#apercu h2,#apercu h3{margin:6px 0}
+.attr{color:var(--mut);margin:2px 0}#apercu p{margin:3px 0}
+.erreur{padding:12px;background:#fff4f2;color:#b42318;border-radius:8px;white-space:pre-wrap}
+.avert{padding:12px;background:#fffbe0;color:#6b5900;border:1px solid #f0e08a;border-radius:8px;margin-bottom:10px}
+/* Coloration syntaxique */
+.ed{position:relative;overflow:hidden}
+.ed pre.hl{position:absolute;top:0;left:0;margin:0;padding:12px;min-width:100%;min-height:100%;box-sizing:border-box;pointer-events:none;font:12.5px/1.55 ui-monospace,Consolas,monospace;color:#e8f5ec;white-space:pre;tab-size:4}
+.ed textarea{position:relative;z-index:1;color:transparent;-webkit-text-fill-color:transparent;caret-color:#FDEF42;tab-size:4;line-height:1.55}
+.k-p{color:#7e9a8a}.k-t{color:#8fe3a5}.k-x{color:#ffd54a;font-weight:600}.k-a{color:#9ecbff}.k-v{color:#ff9e80}.k-c{color:#6b8577;font-style:italic}.k-d{color:#c792ea}.k-e{color:#f78c6c}
+.leg{font-size:.85rem;color:var(--mut);margin:0 0 12px}
+.leg span{background:#0f1f17;padding:1px 9px;border-radius:6px;margin-left:6px;font:12px ui-monospace,Consolas,monospace}
+.auto{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:2px 0 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Transformation XSLT</h1>
+  <p>Colle ou importe ton XML : la feuille XSLT, le code HTML et l'aperçu sont générés automatiquement.</p>
+  <nav><a href="index.html">Présidentielle 2024</a><a href="presidents.html">Présidents depuis 1960</a><a href="xslt.html" class="actif">Transformation XSLT</a></nav>
+</header>
+<main>
+  <section>
+    <div class="choix" id="choix">
+      <button class="sheet on" data-k="perso">code XML</button>
+      <span>Exemples sur le projet :</span>
+      <button class="sheet" data-k="classement">Classement national</button>
+      <button class="sheet" data-k="region">Résultats d'une région</button>
+      <button class="sheet" data-k="presidents">Les présidents</button>
+      <select id="region" hidden></select>
+    </div>
+   
+    <div class="grille2">
+      <div class="pan">
+        <h3>1. Code XML <small></small></h3>
+        <div class="editeur"><div class="bar"><i style="background:#00853F"></i><i style="background:#FDEF42"></i><i style="background:#E31B23"></i><span id="nomxml">document.xml</span></div>
+          <div class="ed"><pre class="hl" aria-hidden="true"></pre><textarea id="xml" spellcheck="false" wrap="off"></textarea></div></div>
+        <div class="actions"><button class="pri" id="appliquer">▶ Générer</button><button id="importer">📂 Importer un fichier</button><button id="telecharger" disabled>⬇ Télécharger le .html</button>
+          <input type="file" id="fichier" accept=".xml,.xsl,.xslt,text/xml,application/xml" hidden></div>
+        <label class="auto"><input type="checkbox" id="auto" checked> Générer la feuille XSLT automatiquement à partir de mon XML</label>
+      </div>
+      <div class="pan">
+        <h3>4. Aperçu</h3>
+        <div id="apercu"></div>
+      </div>
+      <div class="pan">
+        <h3>2. Feuille XSLT </h3>
+        <div class="editeur"><div class="bar"><i style="background:#00853F"></i><i style="background:#FDEF42"></i><i style="background:#E31B23"></i><span>feuille.xsl</span><button data-copie="#xsl">Copier</button></div>
+          <div class="ed"><pre class="hl" aria-hidden="true"></pre><textarea id="xsl" spellcheck="false" wrap="off"></textarea></div></div>
+      </div>
+      <div class="pan">
+        <h3>3. Code HTML resultat</h3>
+        <div class="editeur"><div class="bar"><i style="background:#00853F"></i><i style="background:#FDEF42"></i><i style="background:#E31B23"></i><span>resultat.html</span><button data-copie="#code">Copier</button></div>
+          <pre id="code"></pre></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="v"><b>Comment ça marche</b><br>Le site lit la structure de ton XML (listes, blocs, attributs), écrit une feuille XSLT adaptée, puis l'applique avec <code>XSLTProcessor</code> (XSLT 1.0).</div>
+  <div class="j"><div class="etoile">★</div><b>République du Sénégal</b><br>Un Peuple, Un But, Une Foi</div>
+  <div class="r"><b>Usage</b><br>Ouvrir le site via un serveur local.</div>
+</footer>
+<script src="lib/xslt-polyfill/xslt-polyfill.min.js"></script>
+<script src="xslt.js"></script>
+</body>
+</html>
