@@ -2,7 +2,7 @@
 
 Site web **statique** (HTML, CSS, JavaScript) construit autour de documents **XML**. Il présente les résultats du premier tour de la présidentielle du 24 mars 2024 (victoire de Bassirou Diomaye Faye) et la liste des présidents du Sénégal depuis l'indépendance, pour montrer concrètement à quoi servent les technologies XML : stockage des données, validation, interrogation, transformation, langages dérivés.
 
-> Projet réalisé dans le cadre du cours *Technologies XML* (UFR SET, Université Iba Der Thiam de Thiès).
+> Projet réalisé dans le cadre du cours *Technologies XML* (UFR SET, Université Iba Der Thiam de Thiès, Dr.DIALLO).
 
 ---
 
@@ -117,11 +117,6 @@ Le résultat est une feuille XSLT 1.0 **modifiable à la main** : dès qu'on la 
 
 Toutes les pages lisent leurs données avec le **DOM** : `DOMParser` pour construire l'arbre, `querySelector` et `getAttribute` pour lire un élément ou un attribut, `evaluate` (XPath) pour sélectionner des ensembles de nœuds. La page XSLT utilise aussi le DOM pour **sérialiser** le HTML produit.
 
-### 2.9 Autres techniques utilisées
-
-- **Coloration syntaxique** (`coloration.js`) : un analyseur lexical à base d'expression régulière découpe le code XML/XSLT/HTML en jetons (balises, attributs, valeurs, commentaires…) et les enveloppe dans des `<span class="k-…">`. Dans les zones de saisie, la technique est celle du **calque** : un `<textarea>` au texte transparent est superposé à un `<pre>` coloré, défilement synchronisé.
-- **HTML indenté** : la fonction `joli()` reparcourt le HTML produit par XSLT pour l'afficher indenté par niveau.
-- **Palette** : couleurs du drapeau du Sénégal (vert `#00853F`, jaune `#FDEF42`, rouge `#E31B23`), en variables CSS dans `style.css`.
 
 ---
 
@@ -147,7 +142,7 @@ Le site est **entièrement statique** : aucun serveur applicatif, aucune base de
         │ fichiers statiques servis tels quels
  ┌──────┴──────────────────────────────┐
  │ Serveur de fichiers (local, ou      │
- │ GitHub Pages une fois publié)       │
+ │ GitHub Pages )       │
  └─────────────────────────────────────┘
 ```
 
@@ -163,7 +158,6 @@ Le site est **entièrement statique** : aucun serveur applicatif, aucune base de
 ├── presidents.html       page « Présidents depuis 1960 »
 ├── xslt.html             page « Transformation XSLT »
 ├── xslt.js               code de la page XSLT
-├── coloration.js         coloration syntaxique et calque de saisie
 ├── style.css             feuille de style commune
 ├── elections.xml         données de l'élection
 ├── elections.dtd         règles de validation (DTD) de elections.xml
@@ -178,7 +172,6 @@ Le site est **entièrement statique** : aucun serveur applicatif, aucune base de
 ├── lib/xslt-polyfill/    remplaçant de XSLTProcessor
 ├── img/                  photos des candidats et portraits des présidents
 ├── .gitignore            fichiers à ne pas versionner
-├── .nojekyll             désactive le traitement Jekyll de GitHub Pages
 └── README.md             ce document
 ```
 
@@ -195,7 +188,7 @@ Le site est **entièrement statique** : aucun serveur applicatif, aucune base de
 | Fichier | Rôle |
 |---|---|
 | **`xslt.js`** | Cœur de la page XSLT : `analyser()` (lecture d'un XML avec message d'erreur lisible), `genererXslt()` (génération automatique de la feuille), `appliquer()` (transformation + aperçu + code HTML indenté + gestion des erreurs et des résultats vides), `joli()` (indentation du HTML), `telecharger()` (fichier `.html` complet), `choisir()` / `importer()` (exemples, import de fichiers `.xml` ou `.xsl`), `init()` (branchement des boutons). |
-| **`coloration.js`** | `colorer()` (coloration XML/XSLT/HTML), et trois fonctions du calque de saisie : `majHl()` (mise à jour de la couleur), `sync()` (défilement synchronisé), `setTexte()` (affecter un texte et recolorer). Chargé avant `xslt.js`. |
+ 
 | **`fontoxpath.min.js`** | Bibliothèque FontoXPath 3.34.0 (XPath 3.1, XQuery 3.1), empaquetée en un seul fichier sous le nom global `fontoxpath`. Chargée par `index.html`. |
 | **`lib/xslt-polyfill/`** | `xslt-polyfill.min.js` (point d'entrée), `dist/xslt-wasm.js` (moteur XSLT compilé en WebAssembly, chargé à la demande) et `LICENSE`. Chargé par `xslt.html` uniquement. |
 
@@ -238,7 +231,7 @@ Si une image manque, la page affiche les initiales de la personne à la place.
 | Fichier | Rôle |
 |---|---|
 | **`.gitignore`** | Liste ce que Git ne doit pas suivre (fichiers de systèmes ou d'éditeurs). |
-| **`.nojekyll`** | Fichier vide qui indique à GitHub Pages de publier les fichiers tels quels, sans traitement Jekyll. |
+ 
 
 ---
 
@@ -296,136 +289,12 @@ presidents
 
 ## 7. Étapes à suivre : publier sur GitHub avec Git
 
-Le site étant statique, il se publie gratuitement avec **GitHub Pages**. À la fin, il sera accessible à l'adresse `https://<ton-compte>.github.io/<nom-du-depot>/`.
+Le site étant statique, il se publie gratuitement avec **GitHub Pages**. À la fin, il sera accessible à l'adresse `https://<votre-compte>.github.io/<nom-du-depot>/`.
 
-### 7.1 Prérequis
-
-- Un compte sur [github.com](https://github.com).
-- Git installé : [git-scm.com](https://git-scm.com/downloads). Vérifier avec `git --version`.
-- Dire à Git qui tu es, une seule fois (utiliser l'adresse e-mail de ton compte GitHub) :
-
-```bash
-git config --global user.name "Ton Nom"
-git config --global user.email "ton-email@exemple.com"
-```
-
-### 7.2 Créer le dépôt vide sur GitHub
-
-1. Sur GitHub : **New repository** (bouton `+` en haut à droite).
-2. Nom du dépôt : par exemple `elections-senegal-2024-xml`.
-3. Choisir **Public** (obligatoire pour GitHub Pages avec un compte gratuit).
-4. **Ne rien cocher** (ni README, ni .gitignore, ni licence : le projet les contient déjà).
-5. Cliquer sur **Create repository**. GitHub affiche l'adresse du dépôt : `https://github.com/<ton-compte>/<nom-du-depot>.git`.
-
-### 7.3 Envoyer le projet avec Git
-
-Dans un terminal, **à l'intérieur du dossier du projet** (celui qui contient `index.html`) :
-
-```bash
-# 1. Transformer le dossier en dépôt Git
-git init
-
-# 2. Indiquer à Git les fichiers à enregistrer, puis faire la première sauvegarde (commit)
-git add .
-git commit -m "Premier commit : site XML sur la présidentielle 2024"
-
-# 3. Nommer la branche principale « main »
-git branch -M main
-
-# 4. Relier le dépôt local au dépôt GitHub (remplacer l'adresse)
-git remote add origin https://github.com/<ton-compte>/<nom-du-depot>.git
-
-# 5. Envoyer le tout sur GitHub
-git push -u origin main
-```
-
-Que fait chaque commande :
-
-| Commande | Effet |
-|---|---|
-| `git init` | Crée un dépôt Git (dossier caché `.git`) dans le dossier courant. |
-| `git add .` | Place tous les fichiers (sauf ceux de `.gitignore`) dans la « zone de préparation ». |
-| `git commit -m "…"` | Enregistre une version du projet avec un message. |
-| `git branch -M main` | Nomme la branche principale `main` (nom attendu par GitHub). |
-| `git remote add origin <adresse>` | Déclare l'adresse du dépôt distant sous le nom `origin`. |
-| `git push -u origin main` | Envoie la branche `main` vers GitHub ; `-u` mémorise ce lien pour les prochains envois. |
-
-**Authentification.** GitHub n'accepte plus le mot de passe du compte pour `git push`. Au choix :
-
-- **Windows / macOS** : une fenêtre de connexion (Git Credential Manager) s'ouvre dans le navigateur ; se connecter suffit.
-- **Jeton d'accès personnel** : GitHub → Settings → Developer settings → Personal access tokens → *Fine-grained token* avec l'accès *Contents : Read and write* sur ce dépôt. Utiliser le jeton comme mot de passe quand Git le demande.
-- **GitHub CLI** : `gh auth login`, puis `git push`.
-- **SSH** : ajouter une clé SSH au compte, puis utiliser l'adresse `git@github.com:<ton-compte>/<nom-du-depot>.git`.
-
-### 7.4 Activer GitHub Pages
-
-1. Sur la page du dépôt : **Settings** → **Pages** (menu de gauche).
-2. Rubrique **Build and deployment** → *Source* : **Deploy from a branch**.
-3. *Branch* : **main**, dossier **/ (root)** → **Save**.
-4. Attendre une à deux minutes. En haut de la page *Pages*, GitHub affiche l'adresse du site : `https://<ton-compte>.github.io/<nom-du-depot>/`.
-5. **Vérifier** les trois pages : la carte et les images (accueil), les cinq présidents, la page XSLT (le tableau doit s'afficher et le code être coloré).
-
-### 7.5 Mettre à jour le site plus tard
-
-À chaque modification des fichiers :
-
-```bash
-git status                       # voir ce qui a changé
-git add .
-git commit -m "Description de la modification"
-git push
-```
-
-GitHub Pages republie automatiquement en une à deux minutes.
-
-### 7.6 Bonnes pratiques
-
-- **Respecter la casse des noms de fichiers** : GitHub Pages est sensible aux majuscules (`img/Faye.jpg` ≠ `img/faye.jpg`). Tous les noms du projet sont en minuscules.
-- **Chemins relatifs uniquement** : le site fonctionne sous `https://compte.github.io/depot/`, donc pas de chemins commençant par `/`.
-- **Droits des images** : avant de rendre le dépôt public, vérifier que tu as le droit de diffuser les photos (voir [section 10](#10-sources-crédits-et-licences)).
-- Pour travailler depuis un autre ordinateur : `git clone https://github.com/<ton-compte>/<nom-du-depot>.git`.
 
 ---
 
-## 8. Modifier ou compléter les données
-
-1. **Modifier le XML** dans un éditeur de texte (`elections.xml` ou `presidents.xml`). Conserver les identifiants (`c-…`, `r-…`, `d-…`, `z-…`) et la structure.
-2. **Valider** avec `xmllint` (installé par défaut sur macOS et la plupart des Linux ; sous Debian/Ubuntu : `sudo apt install libxml2-utils`) :
-
-```bash
-# Validation par la DTD
-xmllint --noout --valid elections.xml
-# Validation par le XML Schema
-xmllint --noout --schema elections.xsd elections.xml
-
-xmllint --noout --valid presidents.xml
-xmllint --noout --schema presidents.xsd presidents.xml
-```
-
-   Chaque commande affiche `… validates` si le document est correct, sinon la liste des erreurs avec les numéros de ligne.
-
-3. **Ajouter une photo** : déposer le fichier dans `img/` avec le nom attendu par `elections.xml` (`<photo href="img/…"/>`), en minuscules, au format `.jpg`.
-4. **Relancer le site** (section 6) et vérifier, puis publier (section 7.5).
-
----
-
-## 9. Dépannage
-
-| Symptôme | Cause probable | Solution |
-|---|---|---|
-| « Impossible de charger elections.xml » | Page ouverte par double-clic | Passer par un serveur (section 6) |
-| Page blanche ou ancienne version | Cache du navigateur | Ctrl+F5 |
-| Code JavaScript affiché comme du texte | Fichier `.js` absent ou page analysée par un outil non conforme | Vérifier que `xslt.js` et `coloration.js` sont à côté de `xslt.html` ; ouvrir la page dans un vrai navigateur via le serveur |
-| Photos remplacées par des initiales | Fichier absent du dossier `img/` ou nom différent | Vérifier le nom exact (minuscules) |
-| La page XSLT affiche « Résultat vide » | Les chemins de la feuille ne correspondent pas au XML | Cocher « Générer la feuille XSLT automatiquement » ; vérifier les espaces de noms (`xmlns`) |
-| La page XSLT affiche une erreur « mal formé » | XML ou XSLT invalide | Le message indique la ligne et la colonne |
-| 404 sur GitHub Pages | Mauvais dossier source, majuscules dans un nom, ou site pas encore publié | Source = `main` / `(root)` ; vérifier la casse ; patienter 2 minutes |
-| `git push` refusé (authentification) | Mot de passe de compte utilisé | Utiliser un jeton, `gh auth login` ou SSH (section 7.3) |
-| `git push` refusé (`rejected`, `fetch first`) | Le dépôt GitHub contient déjà des fichiers | Recréer le dépôt vide, ou faire `git pull --rebase origin main` puis `git push` |
-
----
-
-## 10. Sources, crédits et licences
+## 8. Sources, crédits et licences
 
 | Élément | Source | Licence / remarque |
 |---|---|---|
@@ -437,26 +306,24 @@ xmllint --noout --schema presidents.xsd presidents.xml
 | xslt-polyfill 1.0.39 | [github.com/mfreed7/xslt_polyfill](https://github.com/mfreed7/xslt_polyfill) | BSD-3-Clause (fichier `lib/xslt-polyfill/LICENSE`) |
 | Photos des candidats et portraits | Images de presse (planche de photographies et image « Sénégal : d'un président à l'autre ») fournies par l'auteur du projet | **Droits d'auteur à vérifier avant publication publique** ; résolution faible (environ 100 à 140 pixels de large) |
 
-> **Important** : le code du projet est libre d'usage pour un travail pédagogique, mais les **photographies appartiennent à leurs auteurs**. Avant de rendre le dépôt public, il vaut mieux obtenir l'autorisation de les diffuser, ou les remplacer par des images libres de droits (Wikimedia Commons, par exemple). Il est aussi possible de laisser les photos hors du dépôt : le site affiche alors les initiales à leur place.
 
-Si tu veux autoriser la réutilisation de ton code, ajoute un fichier `LICENSE` (par exemple la licence MIT, proposée par GitHub à la création d'un dépôt).
+
 
 ---
 
-## 11. Limites et évolutions possibles
+## 9. Limites et évolutions possibles
 
 **Limites connues**
 
 - **XSLT 1.0 seulement** : c'est la version gérée par les navigateurs et par le polyfill.
 - **La validation DTD/XSD n'est pas faite dans le navigateur** : elle se fait avec `xmllint` (section 8).
-- **La photo d'Anta Babacar Ngom** (`img/ngom.jpg`) provient d'une capture d'écran où une icône d'appareil photo masque une partie du visage ; une photo propre serait préférable.
 - **La feuille XSLT générée est volontairement générique** : elle affiche les données telles quelles, sans mise en forme sur mesure.
 - Le site n'est pas conçu pour un très gros XML : la page XSLT affiche l'intégralité du résultat.
 
 **Technologies XML non illustrées**
 
-Le sujet du projet mentionnait aussi la **liaison** (XLink, XPointer), l'**analyse par événements** (SAX, StAX), les **bases de données XML** (BaseX, eXist-db) et le **web sémantique** (RDF, SPARQL, OWL). Ils n'ont pas été retenus dans cette version. Le XML se prête bien à des extensions :
+Le sujet du projet mentionnait aussi la **liaison** (XLink, XPointer), l'**analyse par événements** (SAX, StAX), les **bases de données XML** (BaseX, eXist-db) et le **web sémantique** (RDF, OWL). Ils n'ont pas été retenus dans cette version. Le XML se prête bien à des extensions :
 
 - **XLink** pour relier un candidat à sa fiche dans `elections.xml` ;
 - **BaseX** ou **eXist-db** pour stocker les documents dans une vraie base et les interroger en XQuery côté serveur ;
-- **RDF et SPARQL** : le modèle « candidat – résultat – circonscription » se transpose naturellement en triplets.
+- **RDF** : le modèle « candidat – résultat – circonscription » se transpose naturellement en triplets.
